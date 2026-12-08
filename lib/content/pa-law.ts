@@ -1,5 +1,7 @@
 // PA-specific exam law content — 10 sections, 72 facts.
-// Ported from the original single-file app; text is unchanged.
+// Ported from the original single-file app. 2026-12-08: the Commission make-up,
+// the earnest-money deadline and the fiduciary duties were corrected against
+// Modern Real Estate Practice in Pennsylvania, 15th ed., Units 12 and 15.
 
 export type PASection = { title: string; icon: string; facts: string[] }
 
@@ -9,7 +11,7 @@ export const PA_CONTENT: PASection[] = [
     icon: 'scale',
     facts: [
       'Administrada por el Pennsylvania Department of State a través de la State Real Estate Commission.',
-      'La Comisión tiene 11 miembros nombrados por el Gobernador: 6 corredores, 2 vendedores y 3 miembros del público.',
+      'La Comisión tiene 11 miembros: el comisionado del Bureau of Professional and Occupational Affairs, el director del Bureau of Consumer Protection, 3 miembros del público, 5 corredores y 1 corredor de cementerio. Los nombra el Gobernador con confirmación del Senado.',
       'Licencia de VENDEDOR: 75 horas de educación pre-licencia + aprobar el examen.',
       'Licencia de CORREDOR: 240 horas de educación pre-licencia + experiencia previa como vendedor.',
       'Renovación bienal (cada 2 años): 14 horas de educación continua (3.5 hrs Fair Housing + 3.5 hrs Ética).',
@@ -40,7 +42,7 @@ export const PA_CONTENT: PASection[] = [
       'AGENTE DUAL: representa a AMBAS partes en la misma transacción — requiere consentimiento escrito de AMBAS partes.',
       'AGENTE DESIGNADO: un vendedor dentro de la firma designado para representar solo UNA parte, mientras el corredor es el agente dual.',
       'TRANSACTION LICENSEE: facilita la transacción sin representar a ninguna parte — deberes limitados (honestidad, divulgación de hechos materiales, actos ministeriales).',
-      'Deberes fiduciarios (a clientes): Lealtad, Confidencialidad, Obediencia, Rendición de cuentas, Cuidado razonable.',
+      'Deberes fiduciarios (a clientes) — OLD-CAR: Obediencia, Lealtad, Divulgación, Confidencialidad, Rendición de cuentas, Cuidado razonable.',
       'Deberes a TODAS las partes: trato honesto, divulgación de hechos materiales, presentar todas las ofertas.',
     ],
   },
@@ -100,9 +102,9 @@ export const PA_CONTENT: PASection[] = [
       'Horas pre-licencia CORREDOR: 240 horas.',
       'Renovación: cada 2 años (bienal).',
       'Educación continua: 14 horas por renovación.',
-      'Comisión: 11 miembros (6 corredores + 2 vendedores + 3 público).',
+      'Comisión: 11 miembros (comisionado del BPOA + director de Protección al Consumidor + 3 público + 5 corredores + 1 corredor de cementerio).',
       'Multa máxima por violación: $1,000.',
-      'Plazo para depositar earnest money: 3 días hábiles.',
+      'Earnest money: el vendedor lo entrega al corredor de inmediato; el corredor lo deposita a más tardar al final del siguiente día hábil.',
       'Plazo para notificar terminación de vendedor: 10 días.',
       'Plazo para solicitar licencia tras aprobar examen: 6 meses.',
       'Edad mínima: 18 años.',

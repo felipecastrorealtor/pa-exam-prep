@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import ScreenTour from '@/components/landing/ScreenTour'
 import { TRIAL_DAYS } from '@/lib/plan'
+import Ollie, { unitPose, type OlliePose } from '@/components/ui/Ollie'
 
 type Lang = 'en' | 'es'
 
@@ -124,26 +125,46 @@ const ICON_MAP: Record<string, React.ComponentType> = {
   sync: IconSync,
 }
 
+// The 22 units exactly as the app titles them (supabase/migrations/007).
 const UNITS_EN = [
-  'Real Property vs. Personal Property','Property Rights & Interests',
-  'Encumbrances, Liens & Easements','Transfer of Title & Deeds',
-  'Contracts & Agency','Financing & Mortgages',
-  'Leases & Property Management','Valuation & Appraisal',
-  'Land Use & Zoning','Fair Housing Laws','PA License Law','Math & Calculations',
+  'Real Property and the Law','Land-Use Controls and Property Development','Environmental Issues in Real Estate',
+  'Legal Descriptions','Interests in Real Estate','Forms of Real Estate Ownership','Real Estate Taxes and Liens',
+  'Transfer of Title','Title Records','Real Estate Contracts','Principles of Real Estate Financing',
+  'Pennsylvania Real Estate Licensing Law','The Real Estate Business','Real Estate Brokerage','Agency in Real Estate',
+  'Ethical Practices and Fair Housing','Listing Agreements and Buyer Representation Contracts','Sales Contracts',
+  'Financing the Real Estate Transaction','Appraising Real Estate','Closing the Real Estate Transaction',
+  'Leasing and Property Management',
 ]
 const UNITS_ES = [
-  'Propiedad Real vs. Propiedad Personal','Derechos e Intereses de Propiedad',
-  'Gravámenes, Embargos y Servidumbres','Transferencia de Título y Escrituras',
-  'Contratos y Agencia','Financiamiento e Hipotecas',
-  'Arrendamientos y Gestión de Propiedades','Valuación y Tasación',
-  'Uso del Suelo y Zonificación','Leyes de Vivienda Justa',
-  'Ley de Licencias de PA','Matemáticas y Cálculos',
+  'Propiedad Real y la Ley','Controles de Uso del Suelo y Desarrollo','Asuntos Ambientales en Bienes Raíces',
+  'Descripciones Legales','Intereses en Bienes Raíces','Formas de Propiedad Inmobiliaria','Impuestos y Gravámenes Inmobiliarios',
+  'Transferencia de Título','Registros de Título','Contratos Inmobiliarios','Principios de Financiamiento Inmobiliario',
+  'Ley de Licencias Inmobiliarias de Pensilvania','El Negocio Inmobiliario','Corretaje Inmobiliario','Agencia en Bienes Raíces',
+  'Prácticas Éticas y Vivienda Justa','Contratos de Listado y Representación del Comprador','Contratos de Venta',
+  'Financiamiento de la Transacción Inmobiliaria','Tasación Inmobiliaria','Cierre de la Transacción Inmobiliaria',
+  'Arrendamiento y Administración de Propiedades',
+]
+
+/** Professor Ollie's moments, for the "Meet Ollie" section. */
+const OLLIE_EN: { pose: OlliePose; title: string; desc: string }[] = [
+  { pose: 'welcome',     title: 'Greets you every day',     desc: 'And tells you how many questions are left for today’s goal.' },
+  { pose: 'correct',     title: 'Celebrates right answers', desc: 'Every correct answer gets a cheer and its explanation.' },
+  { pose: 'encouraging', title: 'Never shames a miss',      desc: 'He explains the right answer and brings the question back in review.' },
+  { pose: 'hint',        title: 'A tip every day',          desc: 'One short fact or exam strategy daily, straight from the course units.' },
+  { pose: 'graduation',  title: 'Cheers every level up',    desc: 'XP, levels and achievements — with Ollie there for each one.' },
+]
+const OLLIE_ES: { pose: OlliePose; title: string; desc: string }[] = [
+  { pose: 'welcome',     title: 'Te saluda cada día',        desc: 'Y te dice cuántas preguntas te faltan para tu meta de hoy.' },
+  { pose: 'correct',     title: 'Celebra tus aciertos',      desc: 'Cada respuesta correcta trae un festejo y su explicación.' },
+  { pose: 'encouraging', title: 'Nunca te avergüenza',       desc: 'Te explica la respuesta correcta y la pregunta vuelve en tu repaso.' },
+  { pose: 'hint',        title: 'Un consejo cada día',       desc: 'Un dato corto o una estrategia de examen diaria, sacada de las unidades del curso.' },
+  { pose: 'graduation',  title: 'Festeja cada nivel',        desc: 'XP, niveles y logros, con Ollie presente en cada uno.' },
 ]
 
 type Feature = { icon: string; title: string; desc: string }
 
 const FEATURES_EN: Feature[] = [
-  { icon: 'questions', title: '440 Practice Questions',    desc: 'Every question from the PA exam blueprint, with detailed explanations and page references.' },
+  { icon: 'questions', title: '440 Practice Questions',    desc: 'Organized by the 22 course units, each with an explanation of the right answer.' },
   { icon: 'flashcards', title: 'Smart Flashcards',         desc: "Leitner spaced-repetition system — focuses on what you don't know until you master it." },
   { icon: 'ai',         title: 'AI Explanations',          desc: 'Stuck on a concept? Ask the AI tutor for a plain-English breakdown, powered by Gemini.' },
   { icon: 'bilingual',  title: 'Bilingual — EN & ES',      desc: 'Full Spanish translation of every question, option, and explanation. Switch languages instantly.' },
@@ -151,7 +172,7 @@ const FEATURES_EN: Feature[] = [
   { icon: 'sync',       title: 'Cross-Device Sync',        desc: 'Study on your phone during lunch, continue on your laptop at night. All in sync.' },
 ]
 const FEATURES_ES: Feature[] = [
-  { icon: 'questions', title: '440 Preguntas de Práctica',       desc: 'Cada pregunta del esquema del examen de PA, con explicaciones detalladas y referencias de página.' },
+  { icon: 'questions', title: '440 Preguntas de Práctica',       desc: 'Organizadas por las 22 unidades del curso, cada una con la explicación de la respuesta correcta.' },
   { icon: 'flashcards', title: 'Flashcards Inteligentes',         desc: 'Sistema Leitner de repetición espaciada — se enfoca en lo que no sabes hasta que lo dominas.' },
   { icon: 'ai',         title: 'Explicaciones con IA',            desc: '¿Atascado en un concepto? Pídele al tutor de IA una explicación clara, impulsado por Gemini.' },
   { icon: 'bilingual',  title: 'Bilingüe — EN y ES',             desc: 'Traducción completa al español de cada pregunta, opción y explicación. Cambia de idioma al instante.' },
@@ -171,9 +192,12 @@ const T = {
     featHeading: 'Everything you need to pass',
     featSub: 'Built specifically for the Pennsylvania Real Estate exam. No fluff, just what works.',
     features: FEATURES_EN,
-    unitsHeading: 'All 22 exam units covered',
-    unitsSub: 'Matching the official PA Real Estate exam blueprint',
-    unitsMore: '…and 10 more units', units: UNITS_EN,
+    unitsHeading: 'All 22 units covered',
+    unitsSub: 'National topics plus Pennsylvania licensing law, unit by unit',
+    units: UNITS_EN,
+    ollieHeading: 'Meet Professor Ollie', ollieSub: 'Your study coach inside the app — there for every step, from the first question to exam day.',
+    ollie: OLLIE_EN,
+    disclaimer: 'Real Estate PA Exam is an independent study tool. It is not affiliated with the Pennsylvania State Real Estate Commission, and it does not guarantee that you will pass the exam.',
     pricingHeading: 'Simple pricing', pricingSub: 'One plan. Everything included. Cancel anytime.',
     freePlan: 'Free Trial', freeDuration: `${TRIAL_DAYS} days`, freeNote: 'No credit card required',
     freeFeatures: ['All 440 questions','Flashcards & glossary','Progress tracking','Bilingual EN/ES'],
@@ -198,9 +222,12 @@ const T = {
     featHeading: 'Todo lo que necesitas para aprobar',
     featSub: 'Creado específicamente para el examen inmobiliario de Pensilvania. Sin relleno, solo lo que funciona.',
     features: FEATURES_ES,
-    unitsHeading: 'Las 22 unidades del examen cubiertas',
-    unitsSub: 'Según el esquema oficial del examen inmobiliario de PA',
-    unitsMore: '…y 10 unidades más', units: UNITS_ES,
+    unitsHeading: 'Las 22 unidades cubiertas',
+    unitsSub: 'Temas nacionales y la ley de licencias de Pensilvania, unidad por unidad',
+    units: UNITS_ES,
+    ollieHeading: 'Conoce al Profesor Ollie', ollieSub: 'Tu coach de estudio dentro de la app, contigo en cada paso, desde la primera pregunta hasta el día del examen.',
+    ollie: OLLIE_ES,
+    disclaimer: 'Real Estate PA Exam es una herramienta de estudio independiente. No está afiliada a la Comisión Estatal de Bienes Raíces de Pensilvania y no garantiza que apruebes el examen.',
     pricingHeading: 'Precios simples', pricingSub: 'Un plan. Todo incluido. Cancela en cualquier momento.',
     freePlan: 'Prueba Gratuita', freeDuration: `${TRIAL_DAYS} días`, freeNote: 'Sin tarjeta de crédito requerida',
     freeFeatures: ['Las 440 preguntas','Flashcards y glosario','Seguimiento de progreso','Bilingüe EN/ES'],
@@ -233,7 +260,6 @@ export default function LandingContent() {
         .ltour-rail { scrollbar-width: none; -ms-overflow-style: none }
         .ltour-rail::-webkit-scrollbar { display: none }
         .lfooter-link:hover { color:#94a3b8!important }
-        }
       `}</style>
 
       {/* Nav */}
@@ -267,7 +293,8 @@ export default function LandingContent() {
       </nav>
 
       {/* Hero */}
-      <section style={{ maxWidth: 896, margin: '0 auto', padding: '96px 20px 80px', textAlign: 'center' }}>
+      <section style={{ maxWidth: 896, margin: '0 auto', padding: '56px 20px 80px', textAlign: 'center' }}>
+        <Ollie pose="welcome" size={176} priority alt={lang === 'es' ? 'Profesor Ollie, el búho coach de estudio, saludando' : 'Professor Ollie, the owl study coach, waving hello'} style={{ margin: '0 auto 18px' }} />
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(79,142,247,.1)', border: '1px solid rgba(79,142,247,.3)', color: '#93c5fd', fontSize: '0.75rem', fontWeight: 700, padding: '6px 18px', borderRadius: 999, marginBottom: 36 }}>
           <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#60a5fa', animation: 'lpulse 2s ease-in-out infinite' }} />
           {t.heroBadge}
@@ -318,6 +345,25 @@ export default function LandingContent() {
         </div>
       </section>
 
+      {/* Meet Professor Ollie */}
+      <section style={{ borderTop: '1px solid rgba(255,255,255,.07)', background: 'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(124,92,252,.10), transparent 70%)' }}>
+        <div style={{ maxWidth: 1152, margin: '0 auto', padding: '80px 20px' }}>
+          <div style={{ textAlign: 'center', marginBottom: 40 }}>
+            <h2 style={{ fontSize: 'clamp(1.7rem,4vw,2.5rem)', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em', marginBottom: 12 }}>{t.ollieHeading}</h2>
+            <p style={{ color: '#94a3b8', maxWidth: 560, margin: '0 auto', lineHeight: 1.65 }}>{t.ollieSub}</p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 16 }}>
+            {t.ollie.map((o) => (
+              <div key={o.pose} style={{ background: '#111520', border: '1px solid rgba(255,255,255,.07)', borderRadius: 20, padding: '18px 18px 22px', textAlign: 'center' }}>
+                <Ollie pose={o.pose} size={120} style={{ margin: '0 auto 6px' }} />
+                <h3 style={{ fontWeight: 700, color: '#f1f5f9', fontSize: '1rem', margin: '0 0 6px' }}>{o.title}</h3>
+                <p style={{ color: '#94a3b8', fontSize: '0.86rem', lineHeight: 1.55, margin: 0 }}>{o.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* The app itself — five screens, example data */}
       <ScreenTour lang={lang} />
 
@@ -330,15 +376,12 @@ export default function LandingContent() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 10 }}>
             {t.units.map((unit, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.875rem', color: '#94a3b8' }}>
-                <span style={{ flexShrink: 0, width: 24, height: 24, background: 'rgba(79,142,247,.08)', border: '1px solid rgba(79,142,247,.2)', borderRadius: 6, color: A, fontSize: '0.68rem', fontFamily: 'monospace', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', color: '#94a3b8', lineHeight: 1.35 }}>
+                <Ollie pose={unitPose(i + 1)} size={40} glow={false} />
+                <span style={{ flexShrink: 0, width: 24, height: 24, background: i === 11 ? 'rgba(124,92,252,.14)' : 'rgba(79,142,247,.08)', border: i === 11 ? '1px solid rgba(124,92,252,.4)' : '1px solid rgba(79,142,247,.2)', borderRadius: 6, color: i === 11 ? A2 : A, fontSize: '0.68rem', fontFamily: 'monospace', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
                 {unit}
               </div>
             ))}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.875rem', color: '#475569' }}>
-              <span style={{ flexShrink: 0, width: 24, height: 24, background: 'rgba(255,255,255,.03)', border: '1px solid rgba(255,255,255,.08)', borderRadius: 6, color: '#475569', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>+</span>
-              {t.unitsMore}
-            </div>
           </div>
         </div>
       </section>
@@ -388,7 +431,8 @@ export default function LandingContent() {
 
       {/* Final CTA */}
       <section style={{ borderTop: '1px solid rgba(255,255,255,.07)', background: 'rgba(255,255,255,.02)' }}>
-        <div style={{ maxWidth: 600, margin: '0 auto', padding: '80px 20px', textAlign: 'center' }}>
+        <div style={{ maxWidth: 600, margin: '0 auto', padding: '64px 20px 80px', textAlign: 'center' }}>
+          <Ollie pose="graduation" size={148} glow="gold" style={{ margin: '0 auto 12px' }} />
           <h2 style={{ fontSize: 'clamp(1.7rem,4vw,2.5rem)', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em', marginBottom: 16 }}>{t.ctaHeading}</h2>
           <p style={{ color: '#64748b', marginBottom: 36, lineHeight: 1.72 }}>{t.ctaSub}</p>
           <Link href="/register" className="lbtn-primary" style={{ display: 'inline-block', background: A, color: '#fff', fontWeight: 700, fontSize: '1.05rem', padding: '16px 40px', borderRadius: 14, textDecoration: 'none', boxShadow: '0 8px 28px rgba(79,142,247,.32)', transition: 'background .15s' }}>{t.ctaBtn}</Link>
@@ -397,6 +441,7 @@ export default function LandingContent() {
 
       {/* Footer */}
       <footer style={{ borderTop: '1px solid rgba(255,255,255,.07)', padding: '28px 20px' }}>
+        <p style={{ maxWidth: 896, margin: '0 auto 16px', fontSize: '0.78rem', lineHeight: 1.6, color: '#94a3b8' }}>{t.disclaimer}</p>
         <div style={{ maxWidth: 896, margin: '0 auto', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, fontSize: '0.875rem', color: '#475569' }}>
           <p style={{ margin: 0 }}>© {year} Real Estate PA Exam</p>
           <div style={{ display: 'flex', gap: 24 }}>

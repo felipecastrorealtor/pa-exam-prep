@@ -8,6 +8,7 @@ import { currentLevel, nextLevel, xpProgress, levelIndex, calcReadiness } from '
 import Icon from '@/components/ui/Icon'
 import Ollie, { OllieCard, type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
 import { fetchAll } from '@/lib/supabase/fetchAll'
+import TipOfTheDay from '@/components/home/TipOfTheDay'
 
 export const metadata: Metadata = { title: 'Home — PA Exam Prep' }
 export const dynamic = 'force-dynamic'
@@ -283,6 +284,9 @@ export default async function HomePage() {
           {t('quick')}
         </Link>
       </div>
+
+      {/* ── Tip of the day (Professor Ollie) ── */}
+      <TipOfTheDay lang={lang} />
 
       {/* ── Focus areas ── */}
       <div className="card">
