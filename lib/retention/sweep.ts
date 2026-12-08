@@ -82,6 +82,13 @@ function daysSince(iso: string, now: number): number {
 
 /* ── Emails ──────────────────────────────────────────────────────────────── */
 
+/** Professor Ollie at the top of an email. PNG, not WebP: Outlook desktop
+ *  does not render WebP. Decorative, so empty alt. */
+function ollieImg(site: string, pose: 'sleeping' | 'encouraging' | 'welcome') {
+  return `<p style="margin:0 0 8px"><img src="${site}/mascot/email/ollie-${pose}.png"
+    width="120" height="120" alt="" style="display:block;border:0"></p>`
+}
+
 function warningEmail(name: string, daysLeft: number, isEs: boolean, site: string) {
   const when = new Date(Date.now() + daysLeft * DAY).toLocaleDateString(isEs ? 'es-US' : 'en-US', {
     year: 'numeric', month: 'long', day: 'numeric',
@@ -91,7 +98,7 @@ function warningEmail(name: string, daysLeft: number, isEs: boolean, site: strin
     ? `Tu progreso se borrará en ${daysLeft} días`
     : `Your progress will be deleted in ${daysLeft} days`
 
-  const body = isEs
+  const body = ollieImg(site, 'sleeping') + (isEs
     ? `<p>Hola ${name},</p>
        <p>Tu suscripción a <strong>Real Estate PA Exam</strong> terminó hace un tiempo y
           hemos guardado todo tu progreso desde entonces: respuestas, rachas, logros y
@@ -115,7 +122,7 @@ function warningEmail(name: string, daysLeft: number, isEs: boolean, site: strin
        <p><a href="${site}/subscribe" style="display:inline-block;background:#4f8ef7;color:#fff;
           padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">
           Restart my subscription</a></p>
-       <p style="color:#888;font-size:13px">If you would rather not continue, there is nothing to do.</p>`
+       <p style="color:#888;font-size:13px">If you would rather not continue, there is nothing to do.</p>`)
 
   return { subject, body }
 }
@@ -123,7 +130,7 @@ function warningEmail(name: string, daysLeft: number, isEs: boolean, site: strin
 function purgedEmail(name: string, isEs: boolean, site: string) {
   return {
     subject: isEs ? 'Tu progreso de estudio fue borrado' : 'Your study progress has been cleared',
-    body: isEs
+    body: ollieImg(site, 'encouraging') + (isEs
       ? `<p>Hola ${name},</p>
          <p>Como avisamos, tu progreso de estudio en <strong>Real Estate PA Exam</strong> fue
             borrado por inactividad. Tu cuenta sigue existiendo y puedes iniciar sesión
@@ -133,7 +140,7 @@ function purgedEmail(name: string, isEs: boolean, site: string) {
          <p>As we warned, your study progress on <strong>Real Estate PA Exam</strong> has been
             cleared after a long period of inactivity. Your account still exists and you can
             sign in as usual — you will simply be starting fresh.</p>
-         <p><a href="${site}/subscribe">Start again</a></p>`,
+         <p><a href="${site}/subscribe">Start again</a></p>`),
   }
 }
 

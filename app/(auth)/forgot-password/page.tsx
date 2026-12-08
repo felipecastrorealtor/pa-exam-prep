@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from 'react'
 import Link from 'next/link'
+import Ollie from '@/components/ui/Ollie'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,18 +42,7 @@ function ForgotPasswordForm() {
   if (sent) {
     return (
       <div className="card" style={{ textAlign: 'center' }}>
-        <div style={{
-          width: 52, height: 52, borderRadius: '50%',
-          background: 'rgba(79,142,247,0.1)', border: '1px solid rgba(79,142,247,0.3)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          margin: '0 auto 16px',
-        }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-        </div>
+        <Ollie pose="key" size={120} style={{ margin: '0 auto 8px' }} />
         <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Check your email</h2>
         <p style={{ color: 'var(--text2)', fontSize: '0.88rem', marginBottom: 16 }}>
           We sent a password reset link to <strong style={{ color: 'var(--text)' }}>{email}</strong>.
@@ -67,11 +57,14 @@ function ForgotPasswordForm() {
 
   return (
     <div className="card">
-      <div style={{ marginBottom: 20 }}>
+      <div style={{ marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Ollie pose="key" size={76} priority style={{ marginLeft: -8 }} />
+        <div>
         <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', margin: 0 }}>Reset password</h2>
         <p style={{ color: 'var(--text3)', fontSize: '0.82rem', marginTop: 4 }}>
           Enter your email and we&apos;ll send you a reset link.
         </p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

@@ -4,6 +4,7 @@ import { Suspense, useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import Ollie from '@/components/ui/Ollie'
 
 export const dynamic = 'force-dynamic'
 
@@ -103,19 +104,7 @@ function ResetPasswordForm() {
   if (fatal) {
     return (
       <div className="card" style={{ textAlign: 'center' }}>
-        <div style={{
-          width: 52, height: 52, borderRadius: '50%',
-          background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          margin: '0 auto 16px',
-        }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="var(--danger)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="12" y1="8" x2="12" y2="12"/>
-            <line x1="12" y1="16" x2="12.01" y2="16"/>
-          </svg>
-        </div>
+        <Ollie pose="error" size={120} style={{ margin: '0 auto 8px' }} />
         <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>
           Link no longer valid
         </h2>
@@ -139,9 +128,12 @@ function ResetPasswordForm() {
 
   return (
     <div className="card">
-      <div style={{ marginBottom: 20 }}>
+      <div style={{ marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Ollie pose="key" size={76} priority style={{ marginLeft: -8 }} />
+        <div>
         <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', margin: 0 }}>Set new password</h2>
         <p style={{ color: 'var(--text3)', fontSize: '0.82rem', marginTop: 4 }}>Choose a strong password.</p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

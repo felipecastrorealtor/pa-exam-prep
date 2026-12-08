@@ -6,6 +6,7 @@ import clsx from 'clsx'
 import ReportErrorButton from '@/components/study/ReportErrorButton'
 import { track } from '@/lib/analytics'
 import Ollie, { type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
+import { currentLevel, levelIndex } from '@/lib/levels'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -107,6 +108,8 @@ export default function QuizSession({
   const [sessionXP, setSessionXP]       = useState(0)
   const [achievements, setAchievements] = useState<string[]>([])
   const [xpToast, setXpToast]           = useState<{ xp: number; k: number } | null>(null)
+  // Shown when an answer pushes total XP across a level threshold (lib/levels ladder).
+  const [levelUp, setLevelUp]           = useState<{ n: number; en: string; es: string; k: number } | null>(null)
 
   // Per-question mastery (local mirror so UI updates instantly)
   const [masteryMap, setMasteryMap] = useState<Record<string, number>>(() => {
@@ -216,6 +219,14 @@ export default function QuizSession({
           setSessionXP((prev) => prev + data.xp)
           setXpToast({ xp: data.xp, k: Date.now() })
           setTimeout(() => setXpToast(null), 2000)
+        }
+        if (typeof data.totalXP === 'number' && typeof data.xp === 'number' && data.xp > 0) {
+          const before = currentLevel(data.totalXP - data.xp)
+          const after  = currentLevel(data.totalXP)
+          if (after.min > before.min) {
+            setLevelUp({ n: levelIndex(after), en: after.en, es: after.es, k: Date.now() })
+            setTimeout(() => setLevelUp(null), 4500)
+          }
         }
         if (Array.isArray(data.newAchievements) && data.newAchievements.length > 0) {
           setAchievements((prev) => [...prev, ...data.newAchievements])
@@ -409,6 +420,45 @@ export default function QuizSession({
     return () => window.removeEventListener('keydown', handler)
   }, [done, revealed, handleAnswer, handleNext])
 
+  // ── Level-up banner (quiz screen and result screen) ───────────────────────
+  const levelUpBanner = levelUp && (
+    <div
+      key={levelUp.k}
+      role="status"
+      aria-live="polite"
+      className="fixed top-4 left-1/2 z-50 pointer-events-none"
+      style={{ transform: 'translateX(-50%)', width: 'min(92vw, 380px)' }}
+    >
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 4, padding: '6px 16px 6px 4px',
+        animation: 'levelUpIn 4.5s ease forwards',
+        borderRadius: 16, background: 'var(--surface)', border: '1px solid rgba(245,166,35,0.55)',
+        boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
+      }}>
+        <Ollie pose="graduation" size={76} glow="gold" />
+        <div>
+          <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text)' }}>
+            {lang === 'es' ? '¡Subiste de nivel!' : 'Level up!'}
+          </div>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text2)' }}>
+            {lang === 'es' ? 'Nivel' : 'Level'} {levelUp.n} · {lang === 'es' ? levelUp.es : levelUp.en}
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @keyframes levelUpIn {
+          0%   { opacity: 0; transform: translateY(-16px); }
+          8%   { opacity: 1; transform: translateY(0); }
+          88%  { opacity: 1; transform: translateY(0); }
+          100% { opacity: 0; transform: translateY(-10px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          @keyframes levelUpIn { 0%, 100% { opacity: 1; transform: none; } }
+        }
+      `}</style>
+    </div>
+  )
+
   // ── DONE SCREEN ────────────────────────────────────────────────────────────
   if (done) {
     const pct    = answered > 0 ? Math.round((correct / answered) * 100) : 0
@@ -424,6 +474,7 @@ export default function QuizSession({
 
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center p-4">
+        {levelUpBanner}
         <div className="w-full max-w-md space-y-4">
 
           {/* Result card */}
@@ -936,6 +987,8 @@ export default function QuizSession({
           )}
         </div>
       </main>
+
+      {levelUpBanner}
 
       {/* XP toast */}
       {xpToast && (

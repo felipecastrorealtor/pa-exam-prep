@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { track } from '@/lib/analytics'
 import { TRIAL_DAYS } from '@/lib/plan'
+import Ollie from '@/components/ui/Ollie'
 
 export const dynamic = 'force-dynamic'
 
@@ -100,12 +101,7 @@ function RegisterForm() {
   if (success && !error) {
     return (
       <div className="card" style={{ textAlign: 'center' }}>
-        <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-        </div>
+        <Ollie pose="correct" size={120} glow="success" style={{ margin: '0 auto 8px' }} />
         <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Check your email</h2>
         <p style={{ color: 'var(--text2)', fontSize: '0.88rem', marginBottom: 16 }}>
           We sent a confirmation link to <strong style={{ color: 'var(--text)' }}>{email}</strong>.
@@ -120,11 +116,14 @@ function RegisterForm() {
 
   return (
     <div className="card">
-      <div style={{ marginBottom: 20 }}>
+      <div style={{ marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Ollie pose="teaching" size={76} priority style={{ marginLeft: -8 }} />
+        <div>
         <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', margin: 0 }}>Create your account</h2>
         <p style={{ color: 'var(--text3)', fontSize: '0.82rem', marginTop: 4 }}>
           {TRIAL_DAYS}-day free trial · No credit card required to start.
         </p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

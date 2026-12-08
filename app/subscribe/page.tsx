@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import Icon from '@/components/ui/Icon'
 import { track } from '@/lib/analytics'
 import { TRIAL_DAYS, PRICE_USD } from '@/lib/plan'
+import Ollie from '@/components/ui/Ollie'
 
 interface SubInfo {
   isSubscribed: boolean
@@ -347,7 +348,7 @@ export default function SubscribePage() {
           <>
             <div className="card space-y-4">
               <div className="flex items-center gap-3">
-                <Icon name="check" size={30} title="Subscribed" />
+                <Ollie pose="protection" size={72} glow="success" style={{ margin: '-6px -4px -6px -8px' }} />
                 <div>
                   <h2 className="font-semibold text-slate-100 leading-tight">
                     You&apos;re already subscribed
@@ -439,9 +440,14 @@ export default function SubscribePage() {
             {tab === 'sub' && (
               <div className="card space-y-5">
                 <div className="space-y-2">
-                  <h2 className="font-semibold text-slate-100">Monthly Subscription</h2>
-                  <div className="text-3xl font-bold text-amber-400">
-                    $20 <span className="text-lg font-normal text-slate-500">/ month</span>
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1">
+                      <h2 className="font-semibold text-slate-100">Monthly Subscription</h2>
+                      <div className="text-3xl font-bold text-amber-400">
+                        $20 <span className="text-lg font-normal text-slate-500">/ month</span>
+                      </div>
+                    </div>
+                    <Ollie pose="premium" size={92} glow="gold" style={{ margin: '-10px -6px -10px 0' }} />
                   </div>
                   <ul className="text-sm text-slate-400 space-y-2 pt-1">
                     {([
