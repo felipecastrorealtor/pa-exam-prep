@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Ollie, { OllieCard, unitPose } from '@/components/ui/Ollie'
+import Ollie, { OllieCard } from '@/components/ui/Ollie'
 import { useRouter } from 'next/navigation'
 
 export interface UnitRow {
@@ -314,22 +314,17 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
                   color: 'var(--accent2)',
                 }}>PA</span>
               )}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{
-                    fontSize: '0.62rem', color: 'var(--text3)', fontWeight: 700,
-                    textTransform: 'uppercase', letterSpacing: '0.05em',
-                  }}>
-                    {t('unit')} {u.id}
-                  </div>
-                  <div style={{
-                    fontSize: '0.82rem', fontWeight: 700, margin: '4px 0',
-                    lineHeight: 1.3, color: 'var(--text)',
-                  }}>
-                    {unitName(u)}
-                  </div>
-                </div>
-                <Ollie pose={unitPose(u.id)} size={52} glow={false} style={{ marginTop: u.isPa ? 14 : -2, marginRight: -4 }} />
+              <div style={{
+                fontSize: '0.62rem', color: 'var(--text3)', fontWeight: 700,
+                textTransform: 'uppercase', letterSpacing: '0.05em',
+              }}>
+                {t('unit')} {u.id}
+              </div>
+              <div style={{
+                fontSize: '0.82rem', fontWeight: 700, margin: '4px 0',
+                lineHeight: 1.3, color: 'var(--text)',
+              }}>
+                {unitName(u)}
               </div>
               <div className="prog-bar" style={{ marginTop: 6 }}>
                 <div className="prog-fill" style={{

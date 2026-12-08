@@ -13,7 +13,7 @@
  */
 
 import Image from 'next/image'
-import Ollie, { unitPose } from '@/components/ui/Ollie'
+import Ollie from '@/components/ui/Ollie'
 
 type Lang = 'en' | 'es'
 
@@ -435,10 +435,7 @@ function StudyScreen({ c, units }: {
             <div style={{ fontSize: 7, fontWeight: 800, letterSpacing: '.06em', color: TX3, textTransform: 'uppercase' }}>
               Unit {u.id}
             </div>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
-              <div style={{ flex: 1, minWidth: 0, fontSize: 10, fontWeight: 700, lineHeight: 1.25, margin: '3px 0 5px' }}>{u.name}</div>
-              <Ollie pose={unitPose(u.id)} size={30} glow={false} style={{ marginTop: u.pa ? 8 : -6, marginRight: -4 }} />
-            </div>
+            <div style={{ fontSize: 10, fontWeight: 700, lineHeight: 1.25, margin: '3px 0 5px' }}>{u.name}</div>
             <Bar pct={u.pct} color={u.color} />
             <div style={{ fontSize: 8, color: TX3, marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
               {u.hit ? `${u.pct}% — ${u.hit}` : `60 ${c.questions}`}
