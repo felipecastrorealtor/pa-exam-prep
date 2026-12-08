@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { resetPasswordHtml, RESET_PASSWORD_SUBJECT } from '@/lib/email/resetPasswordEmail'
 
 export async function POST(req: NextRequest) {
   try {
@@ -34,28 +35,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true })
     }
 
-    const html = `
-          <div style="font-family:system-ui,sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;background:#fff">
-            <h2 style="font-size:1.2rem;font-weight:700;color:#0f172a;margin:0 0 8px">Reset your password</h2>
-            <p style="color:#64748b;margin:0 0 28px;line-height:1.6">
-              We received a request to reset the password for your PA Exam Prep account.
-              Click the button below — the link expires in <strong>1 hour</strong>.
-            </p>
-            <a href="${link}"
-               style="display:inline-block;background:#4f8ef7;color:#fff;padding:13px 28px;
-                      border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem">
-              Reset password →
-            </a>
-            <p style="color:#94a3b8;font-size:0.78rem;margin-top:28px;line-height:1.5">
-              If you didn't request this, you can safely ignore this email.
-            </p>
-          </div>
-        `
+    const html = resetPasswordHtml(link)
 
     // Send via Resend. If the custom domain isn't verified yet, fall back to
     // Resend's shared sender so the flow still works while DNS propagates.
-    const PRIMARY  = process.env.EMAIL_FROM ?? 'PA Exam Prep <noreply@repaexam.com>'
-    const FALLBACK = 'PA Exam Prep <onboarding@resend.dev>'
+    const PRIMARY  = process.env.EMAIL_FROM ?? 'Real Estate PA Exam <noreply@repaexam.com>'
+    const FALLBACK = 'Real Estate PA Exam <onboarding@resend.dev>'
 
     const send = async (from: string) => {
       return fetch('https://api.resend.com/emails', {
@@ -67,7 +52,7 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           from,
           to: [email],
-          subject: 'Reset your password — PA Exam Prep',
+          subject: RESET_PASSWORD_SUBJECT,
           html,
         }),
       })
