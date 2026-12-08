@@ -133,19 +133,21 @@ export default async function UnitStudyPage({ params, searchParams }: Props) {
     if (pool.length === 0) pool = questions.slice()
   }
 
-  if (pick === 'random' || searchParams.mode === 'exam') {
-    // Deterministic per-request shuffle — Fisher-Yates.
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[pool[i], pool[j]] = [pool[j], pool[i]]
-    }
-  } else if (pick === 'adaptive') {
-    // Least-mastered first, unseen ahead of mastered.
+  // Shuffle in every mode. Questions on the same rule sit next to each other
+  // in the bank, so serving them in numeric order let one question's
+  // explanation give away the next question's answer. Fisher-Yates, per request.
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+
+  if (pick === 'adaptive' && searchParams.mode !== 'exam') {
+    // Least-mastered first, unseen ahead of mastered. Array.prototype.sort is
+    // stable, so questions with equal mastery keep the shuffled order above.
     pool.sort((a, b) => {
       const ma = attemptMap[a.id]?.mastery ?? 0
       const mb = attemptMap[b.id]?.mastery ?? 0
-      if (ma !== mb) return ma - mb
-      return (a.unit_id - b.unit_id) || (a.legacy_id - b.legacy_id)
+      return ma - mb
     })
   }
 
