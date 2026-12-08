@@ -6,6 +6,7 @@ import AchievementIcon, { ACHIEVEMENT_KEYFRAMES } from '@/components/achievement
 import { achMeta, CAT_LABEL, CAT_ORDER, type AchCat } from '@/lib/achievements'
 import { currentLevel, nextLevel, xpProgress, levelIndex, calcReadiness } from '@/lib/levels'
 import Icon from '@/components/ui/Icon'
+import { OllieCard, type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
 import { fetchAll } from '@/lib/supabase/fetchAll'
 
 export const metadata: Metadata = { title: 'Home — PA Exam Prep' }
@@ -37,6 +38,26 @@ const T = {
   unlocked:   { en: 'unlocked',            es: 'desbloqueados' },
   glossary:   { en: 'Glossary',            es: 'Glosario' },
   daysToExam: { en: 'days to exam',        es: 'días para el examen' },
+  // ── Professor Ollie greeting (one state at a time) ──
+  hiNew:      { en: 'Welcome!',            es: '¡Bienvenido!' },
+  hiNewMsg:   { en: 'Start with a Quick Practice and I will show you where to focus.',
+                es: 'Empieza con una Práctica Rápida y te diré dónde enfocarte.' },
+  hi:         { en: 'Hi, {name}!',         es: '¡Hola, {name}!' },
+  hiAnon:     { en: 'Hi there!',           es: '¡Hola!' },
+  hiMsg:      { en: '{n} more questions to reach today’s goal.',
+                es: 'Te faltan {n} preguntas para tu meta de hoy.' },
+  goalDone:   { en: 'Today’s goal: done!', es: '¡Meta de hoy cumplida!' },
+  goalDoneMsg:{ en: 'Great work. Anything extra today is a bonus.',
+                es: 'Buen trabajo. Lo que hagas hoy de más es ganancia.' },
+  streakT:    { en: '{n} days in a row!',  es: '¡{n} días seguidos!' },
+  streakMsg:  { en: 'Your streak is on fire. {n} more questions keep it alive today.',
+                es: 'Tu racha está encendida. {n} preguntas más la mantienen viva hoy.' },
+  examSoon:   { en: '{n} days to your exam', es: 'Faltan {n} días para tu examen' },
+  examToday:  { en: 'Exam day!',           es: '¡Hoy es el examen!' },
+  examSoonMsg:{ en: 'A full mock exam today is the best practice you can do.',
+                es: 'Un simulacro completo hoy es la mejor práctica que puedes hacer.' },
+  examTodayMsg:{ en: 'Read calmly, trust your study. You prepared for this.',
+                 es: 'Lee con calma y confía en lo que estudiaste. Te preparaste para esto.' },
 }
 
 const LOCK = (
@@ -57,7 +78,7 @@ export default async function HomePage() {
     supabase.from('user_progress')
       .select('xp, daily_streak, today_questions, total_questions, total_correct, daily_goal, exam_date')
       .eq('user_id', user.id).single(),
-    supabase.from('profiles').select('preferred_lang').eq('id', user.id).single(),
+    supabase.from('profiles').select('preferred_lang, display_name').eq('id', user.id).single(),
     supabase.from('units').select('id, title_en, title_es').eq('enabled', true).order('sort_order'),
   ])
 
@@ -141,9 +162,39 @@ export default async function HomePage() {
 
   const goalPct = Math.min(Math.round((today / goal) * 100), 100)
 
+  // ── Professor Ollie: one greeting, picked by priority ──
+  const left = Math.max(goal - today, 0)
+  const firstName = (profile?.display_name ?? '').trim().split(/\s+/)[0] ?? ''
+  const fill = (s: string, v: Record<string, string | number>) =>
+    s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''))
+  let ollie: { pose: OlliePose; glow: OllieGlow; tint: string; title: string; msg: string }
+  if (total === 0) {
+    ollie = { pose: 'welcome', glow: 'accent', tint: 'rgba(124, 92, 252, 0.35)',
+      title: t('hiNew'), msg: t('hiNewMsg') }
+  } else if (daysLeft !== null && daysLeft >= 0 && daysLeft <= 7) {
+    ollie = { pose: 'timer', glow: 'gold', tint: 'rgba(245, 166, 35, 0.45)',
+      title: daysLeft === 0 ? t('examToday') : fill(t('examSoon'), { n: daysLeft }),
+      msg: daysLeft === 0 ? t('examTodayMsg') : t('examSoonMsg') }
+  } else if (today >= goal) {
+    ollie = { pose: 'calendar', glow: 'success', tint: 'rgba(34, 197, 94, 0.4)',
+      title: t('goalDone'), msg: t('goalDoneMsg') }
+  } else if (streak >= 3) {
+    ollie = { pose: 'streak', glow: 'warm', tint: 'rgba(245, 158, 11, 0.45)',
+      title: fill(t('streakT'), { n: streak }), msg: fill(t('streakMsg'), { n: left }) }
+  } else {
+    ollie = { pose: 'welcome', glow: 'accent', tint: 'rgba(124, 92, 252, 0.35)',
+      title: firstName ? fill(t('hi'), { name: firstName }) : t('hiAnon'),
+      msg: fill(t('hiMsg'), { n: left }) }
+  }
+
   return (
     <div>
       <style dangerouslySetInnerHTML={{ __html: ACHIEVEMENT_KEYFRAMES }} />
+
+      {/* ── Professor Ollie ── */}
+      <OllieCard pose={ollie.pose} glow={ollie.glow} tint={ollie.tint} title={ollie.title} priority>
+        {ollie.msg}
+      </OllieCard>
 
       {/* ── Readiness + level ── */}
       <div className="card">
@@ -249,8 +300,8 @@ export default async function HomePage() {
         </div>
 
         {weakUnits.length === 0 ? (
-          <div className="empty-state" style={{ padding: '20px 8px' }}>
-            <div className="empty-msg">{t('focusEmpty')}</div>
+          <div className="empty-state" style={{ padding: '12px 8px' }}>
+            <OllieCard compact pose="thinking" size={72}>{t('focusEmpty')}</OllieCard>
           </div>
         ) : (
           weakUnits.map((item, i) => (
@@ -272,8 +323,8 @@ export default async function HomePage() {
       <div className="card">
         <div className="card-title">{t('trend')}</div>
         {trend.length === 0 ? (
-          <div className="empty-state" style={{ padding: 16 }}>
-            <div className="empty-msg">{t('trendEmpty')}</div>
+          <div className="empty-state" style={{ padding: '8px 16px' }}>
+            <OllieCard compact pose="sleeping" size={64} glow={false}>{t('trendEmpty')}</OllieCard>
           </div>
         ) : (
           <div className="trend-bars">

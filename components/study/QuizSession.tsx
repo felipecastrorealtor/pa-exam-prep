@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import clsx from 'clsx'
 import ReportErrorButton from '@/components/study/ReportErrorButton'
 import { track } from '@/lib/analytics'
+import Ollie, { type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -411,7 +412,14 @@ export default function QuizSession({
   // ── DONE SCREEN ────────────────────────────────────────────────────────────
   if (done) {
     const pct    = answered > 0 ? Math.round((correct / answered) * 100) : 0
-    const emoji  = pct >= 80 ? '🎉' : pct >= 60 ? '💪' : '📚'
+    // Professor Ollie on the result. Never the sad pose: a low score gets
+    // 'determined' (exam) or 'encouraging' (practice).
+    const resultOllie: { pose: OlliePose; glow: OllieGlow } =
+      mode === 'exam'
+        ? (pct >= PASS_MARK ? { pose: 'trophy', glow: 'gold' } : { pose: 'determined', glow: 'accent' })
+        : pct >= 80 ? { pose: 'achievement', glow: 'gold' }
+        : pct >= 60 ? { pose: 'correct', glow: 'success' }
+        :             { pose: 'encouraging', glow: 'accent' }
     const durationSec = elapsed
 
     return (
@@ -420,7 +428,9 @@ export default function QuizSession({
 
           {/* Result card */}
           <div className="card p-8 text-center space-y-6">
-            <div className="text-5xl">{emoji}</div>
+            <div className="flex justify-center -mb-2">
+              <Ollie pose={resultOllie.pose} glow={resultOllie.glow} size={168} priority />
+            </div>
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                 {mode === 'exam'
@@ -834,11 +844,18 @@ export default function QuizSession({
           {/* Explanation panel */}
           {revealed && (
             <div className={clsx(
-              'card border-l-4 p-4 space-y-2 transition-all',
+              'card border-l-4 p-4 transition-all flex gap-3 items-start',
               selected === q.correct
                 ? 'border-l-emerald-500 bg-emerald-50/50 dark:bg-emerald-900/10'
                 : 'border-l-red-400 bg-red-50/50 dark:bg-red-900/10'
             )}>
+              <Ollie
+                pose={selected === q.correct ? 'correct' : 'encouraging'}
+                glow={selected === q.correct ? 'success' : 'accent'}
+                size={76}
+                className="-ml-2 -my-1"
+              />
+              <div className="flex-1 min-w-0 space-y-2">
               <p className={clsx(
                 'text-sm font-semibold',
                 selected === q.correct
@@ -859,6 +876,7 @@ export default function QuizSession({
                 context={{ mode, unitId, legacyId: q.legacyId, lang }}
                 lang={lang}
               />
+              </div>
             </div>
           )}
 
