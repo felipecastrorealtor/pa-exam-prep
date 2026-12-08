@@ -15,8 +15,14 @@ export interface UnitRow {
   questionCount: number
   /** Of those, the ones marked essential — what Focus mode actually serves. */
   essentialCount: number
+  /** Every answer given in the unit, repeats included. */
   answered: number
+  /** Correct answers among `answered` — the two give accuracy. */
   correct: number
+  /** Distinct questions of the unit answered at least once. */
+  seen?: number
+  /** Distinct essential questions answered at least once (Focus scope). */
+  seenEssential?: number
 }
 
 interface Props {
@@ -52,6 +58,8 @@ const T = {
                  es: 'Una ronda rápida, una unidad o un simulacro completo: tú eliges.' },
   unit:        { en: 'Unit',                  es: 'Unidad' },
   questions:   { en: 'questions',             es: 'preguntas' },
+  answeredOf:  { en: 'answered',              es: 'respondidas' },
+  accuracy:    { en: 'correct',               es: 'de aciertos' },
   essentials:  { en: 'essentials',            es: 'esenciales' },
 
   scope:       { en: 'Scope',                 es: 'Alcance' },
@@ -301,8 +309,11 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
 
       <div className="unit-grid">
         {visibleUnits.map((u) => {
-          const pct = u.answered > 0 ? Math.round((u.correct / u.answered) * 100) : 0
-          const n   = countOf(u)
+          // Accuracy over every answer given; coverage over the unit's questions.
+          const pct  = u.answered > 0 ? Math.round((u.correct / u.answered) * 100) : 0
+          const n    = countOf(u)
+          const seen = Math.min(focusActive ? (u.seenEssential ?? 0) : (u.seen ?? 0), n)
+          const cov  = n > 0 ? Math.round((seen / n) * 100) : 0
           return (
             <a key={u.id} href={`/study/${u.id}`} className="unit-card" style={{ position: 'relative' }}>
               {u.isPa && (
@@ -328,14 +339,23 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
               </div>
               <div className="prog-bar" style={{ marginTop: 6 }}>
                 <div className="prog-fill" style={{
-                  width: `${pct}%`,
-                  background: pct >= 80 ? 'var(--success)' : pct >= 50 ? 'var(--warning)' : 'var(--danger)',
+                  width: `${cov}%`,
+                  background: 'linear-gradient(90deg, var(--accent), var(--accent2))',
                 }}/>
               </div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text3)', marginTop: 3 }}>
-                {u.answered > 0
-                  ? `${pct}% — ${u.correct}/${u.answered}`
-                  : `${n} ${focusActive ? t('essentials') : t('questions')}`}
+              <div style={{ fontSize: '0.7rem', color: 'var(--text3)', marginTop: 4, lineHeight: 1.45 }}>
+                {u.answered > 0 ? (
+                  <>
+                    {seen}/{n} {t('answeredOf')}
+                    <br />
+                    <span style={{
+                      fontWeight: 700,
+                      color: pct >= 80 ? 'var(--success)' : pct >= 50 ? 'var(--warning)' : 'var(--danger)',
+                    }}>{pct}%</span> {t('accuracy')}
+                  </>
+                ) : (
+                  `${n} ${focusActive ? t('essentials') : t('questions')}`
+                )}
               </div>
             </a>
           )
