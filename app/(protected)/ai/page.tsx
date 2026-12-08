@@ -14,6 +14,20 @@ const SUGGESTIONS = [
   'Explica la diferencia entre agency y sub-agency',
 ]
 
+// Spanish messages for the student. The server sends a short code; the
+// English text it also sends is only for logs and tooling.
+const ERRORS: Record<string, string> = {
+  busy:    'El consultor está muy ocupado en este momento. Intenta de nuevo en unos segundos.',
+  rate:    'Hay muchas preguntas a la vez. Espera unos segundos e intenta de nuevo.',
+  timeout: 'La respuesta tardó demasiado. Intenta de nuevo o haz la pregunta más corta.',
+  config:  'El consultor no está disponible ahora mismo. Ya fuimos notificados; intenta más tarde.',
+  network: 'No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.',
+  unknown: 'Algo salió mal. Intenta de nuevo en un momento.',
+}
+
+const RETRY_STATUSES = new Set([429, 502, 503, 504])
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
 const WELCOME =
   '¡Hola! Soy tu consultor de Real Estate para el examen de Pennsylvania. ' +
   'Puedo ayudarte con preguntas sobre legislación federal, ley de PA, contratos, ' +
@@ -41,41 +55,44 @@ export default function AIConsultantPage() {
     setMessages(next)
     setLoading(true)
 
-    try {
-      const res = await fetch('/api/ai-consultant', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          history: next
-            .filter((m, i) => !(i === 0 && m.role === 'model')) // drop the welcome line
-            .map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-        }),
-      })
+    const body = JSON.stringify({
+      history: next
+        .filter((m, i) => !(i === 0 && m.role === 'model')) // drop the welcome line
+        .map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
+    })
 
-      // A killed or crashed function answers with HTML, not JSON. Parsing that
-      // used to throw into the catch below and surface as "Network error",
-      // which sent people looking at their wifi instead of the real problem.
-      let json: { text?: string; error?: string } | null = null
-      try {
-        json = await res.json()
-      } catch {
-        json = null
+    try {
+      let res: Response | null = null
+      let json: { text?: string; error?: string; code?: string } | null = null
+
+      // One quiet automatic retry: most "busy" moments clear in a second or two,
+      // so the student usually never sees the error at all.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (attempt > 0) await sleep(2000)
+        res = await fetch('/api/ai-consultant', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body,
+        })
+        // A killed function answers with HTML, not JSON.
+        try { json = await res.json() } catch { json = null }
+        if (res.ok && json?.text) break
+        if (!RETRY_STATUSES.has(res.status) || json?.code === 'config') break
       }
 
-      if (!res.ok || !json?.text) {
-        setError(
-          json?.error ??
-          (res.status === 504 || res.status === 502
-            ? 'The AI took too long to answer. Please try again.'
-            : `The AI service returned an unexpected response (${res.status}).`)
-        )
+      if (!res || !res.ok || !json?.text) {
+        const status = res?.status ?? 0
+        const code = json?.code ?? (status === 504 || status === 502 ? 'timeout' : 'unknown')
+        setError(ERRORS[code] ?? ERRORS.unknown)
         setMessages(messages) // roll back the unanswered question
+        setInput(trimmed)     // give the question back so they can resend with one tap
       } else {
         setMessages([...next, { role: 'model', text: json.text }])
       }
     } catch {
-      setError('Could not reach the server. Check your connection and try again.')
+      setError(ERRORS.network)
       setMessages(messages)
+      setInput(trimmed)
     }
 
     setLoading(false)
