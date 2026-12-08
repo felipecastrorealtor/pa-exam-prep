@@ -339,7 +339,7 @@ export default function SubscribePage() {
           </div>
           <h1 className="text-2xl font-bold text-slate-100">Real Estate PA Exam</h1>
           <p className="text-slate-500 mt-2 text-sm">
-            Master all 22 units with 440 practice questions, flashcards, and AI explanations.
+            Master all 22 units with 1,320 practice questions, flashcards, and AI explanations.
           </p>
         </div>
 
@@ -363,7 +363,7 @@ export default function SubscribePage() {
               </div>
 
               <p className="text-sm text-slate-400 leading-relaxed">
-                All 440 questions, flashcards, the glossary and the AI consultant are
+                All 1,320 questions, flashcards, the glossary and the AI consultant are
                 unlocked on this account. There is nothing more to buy.
               </p>
 
@@ -452,7 +452,7 @@ export default function SubscribePage() {
                   <ul className="text-sm text-slate-400 space-y-2 pt-1">
                     {([
                       trialUsed !== true ? `${TRIAL_DAYS}-day free trial — no charge today` : null,
-                      '440 practice questions across 22 units',
+                      '1,320 practice questions — 60 in each of 22 units',
                       'Flashcards with spaced repetition',
                       'AI-powered explanations',
                       'Progress sync across all devices',
