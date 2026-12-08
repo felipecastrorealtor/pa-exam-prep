@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import clsx from 'clsx'
 import ReportErrorButton from '@/components/study/ReportErrorButton'
 import { track } from '@/lib/analytics'
+import Ollie, { type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
+import { currentLevel, levelIndex } from '@/lib/levels'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -106,6 +108,8 @@ export default function QuizSession({
   const [sessionXP, setSessionXP]       = useState(0)
   const [achievements, setAchievements] = useState<string[]>([])
   const [xpToast, setXpToast]           = useState<{ xp: number; k: number } | null>(null)
+  // Shown when an answer pushes total XP across a level threshold (lib/levels ladder).
+  const [levelUp, setLevelUp]           = useState<{ n: number; en: string; es: string; k: number } | null>(null)
 
   // Per-question mastery (local mirror so UI updates instantly)
   const [masteryMap, setMasteryMap] = useState<Record<string, number>>(() => {
@@ -215,6 +219,14 @@ export default function QuizSession({
           setSessionXP((prev) => prev + data.xp)
           setXpToast({ xp: data.xp, k: Date.now() })
           setTimeout(() => setXpToast(null), 2000)
+        }
+        if (typeof data.totalXP === 'number' && typeof data.xp === 'number' && data.xp > 0) {
+          const before = currentLevel(data.totalXP - data.xp)
+          const after  = currentLevel(data.totalXP)
+          if (after.min > before.min) {
+            setLevelUp({ n: levelIndex(after), en: after.en, es: after.es, k: Date.now() })
+            setTimeout(() => setLevelUp(null), 4500)
+          }
         }
         if (Array.isArray(data.newAchievements) && data.newAchievements.length > 0) {
           setAchievements((prev) => [...prev, ...data.newAchievements])
@@ -408,19 +420,68 @@ export default function QuizSession({
     return () => window.removeEventListener('keydown', handler)
   }, [done, revealed, handleAnswer, handleNext])
 
+  // ── Level-up banner (quiz screen and result screen) ───────────────────────
+  const levelUpBanner = levelUp && (
+    <div
+      key={levelUp.k}
+      role="status"
+      aria-live="polite"
+      className="fixed top-4 left-1/2 z-50 pointer-events-none"
+      style={{ transform: 'translateX(-50%)', width: 'min(92vw, 380px)' }}
+    >
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 4, padding: '6px 16px 6px 4px',
+        animation: 'levelUpIn 4.5s ease forwards',
+        borderRadius: 16, background: 'var(--surface)', border: '1px solid rgba(245,166,35,0.55)',
+        boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
+      }}>
+        <Ollie pose="graduation" size={76} glow="gold" />
+        <div>
+          <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text)' }}>
+            {lang === 'es' ? '¡Subiste de nivel!' : 'Level up!'}
+          </div>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text2)' }}>
+            {lang === 'es' ? 'Nivel' : 'Level'} {levelUp.n} · {lang === 'es' ? levelUp.es : levelUp.en}
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @keyframes levelUpIn {
+          0%   { opacity: 0; transform: translateY(-16px); }
+          8%   { opacity: 1; transform: translateY(0); }
+          88%  { opacity: 1; transform: translateY(0); }
+          100% { opacity: 0; transform: translateY(-10px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          @keyframes levelUpIn { 0%, 100% { opacity: 1; transform: none; } }
+        }
+      `}</style>
+    </div>
+  )
+
   // ── DONE SCREEN ────────────────────────────────────────────────────────────
   if (done) {
     const pct    = answered > 0 ? Math.round((correct / answered) * 100) : 0
-    const emoji  = pct >= 80 ? '🎉' : pct >= 60 ? '💪' : '📚'
+    // Professor Ollie on the result. Never the sad pose: a low score gets
+    // 'determined' (exam) or 'encouraging' (practice).
+    const resultOllie: { pose: OlliePose; glow: OllieGlow } =
+      mode === 'exam'
+        ? (pct >= PASS_MARK ? { pose: 'trophy', glow: 'gold' } : { pose: 'determined', glow: 'accent' })
+        : pct >= 80 ? { pose: 'achievement', glow: 'gold' }
+        : pct >= 60 ? { pose: 'correct', glow: 'success' }
+        :             { pose: 'encouraging', glow: 'accent' }
     const durationSec = elapsed
 
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center p-4">
+        {levelUpBanner}
         <div className="w-full max-w-md space-y-4">
 
           {/* Result card */}
           <div className="card p-8 text-center space-y-6">
-            <div className="text-5xl">{emoji}</div>
+            <div className="flex justify-center -mb-2">
+              <Ollie pose={resultOllie.pose} glow={resultOllie.glow} size={168} priority />
+            </div>
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                 {mode === 'exam'
@@ -495,9 +556,12 @@ export default function QuizSession({
             {/* Achievements unlocked */}
             {achievements.length > 0 && (
               <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4">
-                <p className="text-sm font-semibold text-amber-700 dark:text-amber-300 mb-2">
-                  🏆 {lang === 'es' ? 'Logros desbloqueados' : 'Achievements unlocked'}!
-                </p>
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Ollie pose="achievement" size={44} glow={false} />
+                  <p className="text-sm font-semibold text-amber-700 dark:text-amber-300">
+                    {lang === 'es' ? '¡Logros desbloqueados!' : 'Achievements unlocked!'}
+                  </p>
+                </div>
                 <div className="flex flex-wrap gap-2 justify-center">
                   {achievements.map((a) => (
                     <span key={a}
@@ -834,11 +898,18 @@ export default function QuizSession({
           {/* Explanation panel */}
           {revealed && (
             <div className={clsx(
-              'card border-l-4 p-4 space-y-2 transition-all',
+              'card border-l-4 p-4 transition-all flex gap-3 items-start',
               selected === q.correct
                 ? 'border-l-emerald-500 bg-emerald-50/50 dark:bg-emerald-900/10'
                 : 'border-l-red-400 bg-red-50/50 dark:bg-red-900/10'
             )}>
+              <Ollie
+                pose={selected === q.correct ? 'correct' : 'encouraging'}
+                glow={selected === q.correct ? 'success' : 'accent'}
+                size={76}
+                className="-ml-2 -my-1"
+              />
+              <div className="flex-1 min-w-0 space-y-2">
               <p className={clsx(
                 'text-sm font-semibold',
                 selected === q.correct
@@ -859,6 +930,7 @@ export default function QuizSession({
                 context={{ mode, unitId, legacyId: q.legacyId, lang }}
                 lang={lang}
               />
+              </div>
             </div>
           )}
 
@@ -915,6 +987,8 @@ export default function QuizSession({
           )}
         </div>
       </main>
+
+      {levelUpBanner}
 
       {/* XP toast */}
       {xpToast && (

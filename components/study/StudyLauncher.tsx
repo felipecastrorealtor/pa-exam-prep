@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Ollie, { OllieCard, unitPose } from '@/components/ui/Ollie'
 import { useRouter } from 'next/navigation'
 
 export interface UnitRow {
@@ -46,6 +47,9 @@ const T = {
   startExam:   { en: 'Start Mock Exam',       es: 'Iniciar Simulacro' },
 
   unitsTitle:  { en: 'Study Units',           es: 'Unidades de Estudio' },
+  ollieT:      { en: 'What are we studying today?', es: '¿Qué estudiamos hoy?' },
+  ollieMsg:    { en: 'A quick round, one unit, or a full mock exam — your call.',
+                 es: 'Una ronda rápida, una unidad o un simulacro completo: tú eliges.' },
   unit:        { en: 'Unit',                  es: 'Unidad' },
   questions:   { en: 'questions',             es: 'preguntas' },
   essentials:  { en: 'essentials',            es: 'esenciales' },
@@ -130,6 +134,9 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
 
   return (
     <div>
+      {/* ── Professor Ollie ── */}
+      <OllieCard pose="neutral" title={t('ollieT')} size={96} priority>{t('ollieMsg')}</OllieCard>
+
       {/* ── Quick practice ── */}
       <div className="card">
         <div className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -218,9 +225,12 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
           {t('examTitle')}
         </div>
 
-        <p style={{ fontSize: '0.82rem', color: 'var(--text2)', marginBottom: 10, lineHeight: 1.5 }}>
-          {t('examBlurb')}
-        </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+          <Ollie pose="timer" size={64} glow="gold" />
+          <p style={{ fontSize: '0.82rem', color: 'var(--text2)', margin: 0, lineHeight: 1.5 }}>
+            {t('examBlurb')}
+          </p>
+        </div>
 
         <select className="select" value={examUnit} onChange={(e) => setExamUnit(e.target.value)}>
           <option value="all">{t('fullExam')}</option>
@@ -304,17 +314,22 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
                   color: 'var(--accent2)',
                 }}>PA</span>
               )}
-              <div style={{
-                fontSize: '0.62rem', color: 'var(--text3)', fontWeight: 700,
-                textTransform: 'uppercase', letterSpacing: '0.05em',
-              }}>
-                {t('unit')} {u.id}
-              </div>
-              <div style={{
-                fontSize: '0.82rem', fontWeight: 700, margin: '4px 0',
-                lineHeight: 1.3, color: 'var(--text)',
-              }}>
-                {unitName(u)}
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{
+                    fontSize: '0.62rem', color: 'var(--text3)', fontWeight: 700,
+                    textTransform: 'uppercase', letterSpacing: '0.05em',
+                  }}>
+                    {t('unit')} {u.id}
+                  </div>
+                  <div style={{
+                    fontSize: '0.82rem', fontWeight: 700, margin: '4px 0',
+                    lineHeight: 1.3, color: 'var(--text)',
+                  }}>
+                    {unitName(u)}
+                  </div>
+                </div>
+                <Ollie pose={unitPose(u.id)} size={52} glow={false} style={{ marginTop: u.isPa ? 14 : -2, marginRight: -4 }} />
               </div>
               <div className="prog-bar" style={{ marginTop: 6 }}>
                 <div className="prog-fill" style={{

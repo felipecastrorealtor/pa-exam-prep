@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { track } from '@/lib/analytics'
+import Ollie, { OllieCard } from '@/components/ui/Ollie'
 
 export interface GlossaryCard {
   id: string
@@ -163,9 +164,8 @@ export default function FlashcardSession({ cards, initialLang }: Props) {
   if (cards.length === 0) {
     return (
       <div className="card">
-        <div className="empty-state">
-          <div className="empty-icon">📇</div>
-          <div className="empty-msg">{t('emptyTitle')}</div>
+        <div className="empty-state" style={{ padding: '12px 8px' }}>
+          <OllieCard compact pose="sleeping" size={80} glow={false}>{t('emptyTitle')}</OllieCard>
         </div>
       </div>
     )
@@ -201,7 +201,9 @@ export default function FlashcardSession({ cards, initialLang }: Props) {
     return (
       <div>
         <div className="card" style={{ textAlign: 'center', padding: '32px 20px' }}>
-          <div style={{ fontSize: '2.6rem', marginBottom: 10 }}>🎉</div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6 }}>
+            <Ollie pose="reading" size={132} glow="accent" />
+          </div>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text)', margin: '0 0 6px' }}>
             {t('doneTitle')}
           </h2>

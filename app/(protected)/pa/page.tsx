@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { PA_CONTENT } from '@/lib/content/pa-law'
+import Ollie from '@/components/ui/Ollie'
 
 const S = { fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, strokeWidth: 1.7 }
 
@@ -60,8 +61,8 @@ export default function PALawPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <Icon name="scale" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Ollie pose="law" size={64} priority style={{ marginLeft: -6 }} />
           <div>
             <h1 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text)', margin: 0 }}>
               Ley de Pennsylvania

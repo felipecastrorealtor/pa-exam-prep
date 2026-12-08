@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import Ollie from '@/components/ui/Ollie'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,11 +43,14 @@ function LoginForm() {
 
   return (
     <div className="card">
-      <div style={{ marginBottom: 20 }}>
+      <div style={{ marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Ollie pose="welcome" size={76} priority style={{ marginLeft: -8 }} />
+        <div>
         <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', margin: 0 }}>Welcome back</h2>
         <p style={{ color: 'var(--text3)', fontSize: '0.82rem', marginTop: 4 }}>
           Sign in to continue studying.
         </p>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

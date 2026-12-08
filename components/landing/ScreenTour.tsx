@@ -13,6 +13,7 @@
  */
 
 import Image from 'next/image'
+import Ollie, { unitPose } from '@/components/ui/Ollie'
 
 type Lang = 'en' | 'es'
 
@@ -48,8 +49,8 @@ function NavIcon({ i }: { i: number }) {
   return <svg width="14" height="14" viewBox="0 0 24 24" style={{ display: 'block', margin: '0 auto 3px' }}>{p[i]}</svg>
 }
 
-function Phone({ lang, tab, exampleLabel, children }: {
-  lang: Lang; tab: number; exampleLabel: string; children: React.ReactNode
+function Phone({ lang, tab, children }: {
+  lang: Lang; tab: number; children: React.ReactNode
 }) {
   const nav = lang === 'es' ? NAV_ES : NAV_EN
   return (
@@ -107,13 +108,8 @@ function Phone({ lang, tab, exampleLabel, children }: {
           {children}
         </div>
 
-        {/* Example marker — visible, never shouty. */}
-        <span style={{
-          position: 'absolute', right: 11, bottom: 70, zIndex: 6,
-          fontSize: 8, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase',
-          padding: '3px 6px', borderRadius: 5, color: '#7d86a3',
-          background: 'rgba(15,17,23,.82)', border: '1px solid rgba(124,92,252,.32)',
-        }}>{exampleLabel}</span>
+        {/* The example marker sits in the label row above the phone (see
+            ScreenTour), so it never covers the screen's own content. */}
 
         {/* Bottom nav */}
         <div style={{
@@ -176,7 +172,7 @@ const C = {
     sub: 'The five screens you get, with example data from a student three weeks into studying.',
     example: 'Example',
     caps: [
-      'Opens on the one number that matters: how ready you are, and what is dragging you down.',
+      'Professor Ollie greets you, then the one number that matters: how ready you are, and what is dragging you down.',
       'Twenty-two units, twenty questions each — and a badge marking what is Pennsylvania law, not national theory.',
       'The same app in Spanish. The technical term stays in English on both sides, because that is how the exam asks it.',
       'Every question carries a mastery level, so "I studied today" turns into a number that moves.',
@@ -184,6 +180,7 @@ const C = {
     ],
     tabs: ['Home', 'Study', 'Flashcards · in Spanish', 'Progress', 'AI Consultant'],
     ready: 'READY', readySub: 'Almost there — shore up your weak areas', level: 'Level 4 · 1,240 XP',
+    ollieT: '12 days in a row!', ollieMsg: '6 more questions keep your streak alive today.',
     streak: 'Streak', accuracy: 'Accuracy', answered: 'Answered', total: 'Total',
     goal: "Today's Goal", daysLeft: '18 days to exam', goalCount: '14 / 20 questions',
     focus: 'Focus areas',
@@ -203,7 +200,7 @@ const C = {
     sub: 'Las cinco pantallas que recibes, con datos de ejemplo de una estudiante con tres semanas de estudio.',
     example: 'Ejemplo',
     caps: [
-      'Abre con el número que importa: qué tan listo estás y qué te está frenando.',
+      'El Profesor Ollie te saluda y luego el número que importa: qué tan listo estás y qué te está frenando.',
       'Veintidós unidades, veinte preguntas cada una — y una insignia que marca lo que es ley de Pensilvania, no teoría nacional.',
       'La misma app en español. El término técnico se queda en inglés de los dos lados, porque así lo pregunta el examen.',
       'Cada pregunta lleva un nivel de dominio, así "hoy estudié" se vuelve un número que se mueve.',
@@ -211,6 +208,7 @@ const C = {
     ],
     tabs: ['Inicio', 'Estudiar', 'Tarjetas · en español', 'Progreso', 'Consultor IA'],
     ready: 'LISTO', readySub: '¡Casi listo! Refuerza tus áreas débiles', level: 'Nivel 4 · 1,240 XP',
+    ollieT: '¡12 días seguidos!', ollieMsg: '6 preguntas más mantienen viva tu racha hoy.',
     streak: 'Racha', accuracy: 'Precisión', answered: 'Respondidas', total: 'Total',
     goal: 'Meta de Hoy', daysLeft: '18 días para el examen', goalCount: '14 / 20 preguntas',
     focus: 'Áreas de enfoque',
@@ -284,9 +282,16 @@ export default function ScreenTour({ lang }: { lang: Lang }) {
                 <span style={{ fontSize: 14, fontWeight: 700, color: '#f1f5f9', letterSpacing: '-0.01em' }}>
                   {c.tabs[i]}
                 </span>
+                {/* Example marker — visible, never shouty. */}
+                <span style={{
+                  marginLeft: 'auto', alignSelf: 'center',
+                  fontSize: 9, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase',
+                  padding: '3px 7px', borderRadius: 5, color: '#9ba3c0',
+                  border: '1px solid rgba(124,92,252,.38)',
+                }}>{i === 2 ? 'Ejemplo' : c.example}</span>
               </div>
 
-              <Phone lang={i === 2 ? 'es' : lang} tab={[0, 1, 2, 3, 5][i]} exampleLabel={i === 2 ? 'Ejemplo' : c.example}>
+              <Phone lang={i === 2 ? 'es' : lang} tab={[0, 1, 2, 3, 5][i]}>
                 {i === 0 && <HomeScreen c={lang === 'es' ? C.es : C.en} />}
                 {i === 1 && <StudyScreen c={c} units={units} />}
                 {i === 2 && <CardsScreen />}
@@ -309,8 +314,19 @@ export default function ScreenTour({ lang }: { lang: Lang }) {
 function HomeScreen({ c }: { c: typeof C.en }) {
   return (
     <>
-      <div style={{ ...card, textAlign: 'center', paddingTop: 12 }}>
-        <svg width="104" height="104" viewBox="0 0 120 120" style={{ margin: '0 auto', display: 'block' }}
+      <div style={{
+        ...card, display: 'flex', alignItems: 'center', gap: 4, padding: '4px 10px 4px 2px',
+        background: 'linear-gradient(135deg, rgba(245,158,11,.14), #1a1d27 70%)', border: '1px solid rgba(245,158,11,.45)',
+      }}>
+        <Ollie pose="streak" size={54} glow="warm" />
+        <div>
+          <div style={{ fontSize: 11, fontWeight: 800 }}>{c.ollieT}</div>
+          <div style={{ fontSize: 8.5, color: TX2, lineHeight: 1.4 }}>{c.ollieMsg}</div>
+        </div>
+      </div>
+
+      <div style={{ ...card, textAlign: 'center', paddingTop: 10 }}>
+        <svg width="86" height="86" viewBox="0 0 120 120" style={{ margin: '0 auto', display: 'block' }}
              aria-label="Exam readiness 68 percent">
           <circle cx="60" cy="60" r="50" fill="none" stroke={SURFACE2} strokeWidth="11" />
           <circle cx="60" cy="60" r="50" fill="none" stroke="url(#tourRing)" strokeWidth="11"
@@ -419,7 +435,10 @@ function StudyScreen({ c, units }: {
             <div style={{ fontSize: 7, fontWeight: 800, letterSpacing: '.06em', color: TX3, textTransform: 'uppercase' }}>
               Unit {u.id}
             </div>
-            <div style={{ fontSize: 10, fontWeight: 700, lineHeight: 1.25, margin: '3px 0 5px' }}>{u.name}</div>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
+              <div style={{ flex: 1, minWidth: 0, fontSize: 10, fontWeight: 700, lineHeight: 1.25, margin: '3px 0 5px' }}>{u.name}</div>
+              <Ollie pose={unitPose(u.id)} size={30} glow={false} style={{ marginTop: u.pa ? 8 : -6, marginRight: -4 }} />
+            </div>
             <Bar pct={u.pct} color={u.color} />
             <div style={{ fontSize: 8, color: TX3, marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
               {u.hit ? `${u.pct}% — ${u.hit}` : `20 ${c.questions}`}
@@ -548,9 +567,11 @@ function AiScreen({ c, lang }: { c: typeof C.en; lang: Lang }) {
         background: `linear-gradient(135deg,${ACC},${ACC2})`, color: '#fff', marginLeft: 28,
       }}>{c.q}</div>
 
+      <div style={{ display: 'flex', gap: 2, alignItems: 'flex-start' }}>
+      <Ollie pose="headset" size={34} glow={false} style={{ marginLeft: -4, marginTop: -2 }} />
       <div style={{
         borderRadius: 12, padding: '9px 10px', fontSize: 10.5, lineHeight: 1.5,
-        background: SURFACE, border: `1px solid ${BORDER}`, color: TX2, marginRight: 10,
+        background: SURFACE, border: `1px solid ${BORDER}`, color: TX2, marginRight: 4, flex: 1,
       }}>
         {es ? (
           <>Los dos son listados exclusivos con un solo corredor. La diferencia está en{' '}
@@ -573,6 +594,7 @@ function AiScreen({ c, lang }: { c: typeof C.en; lang: Lang }) {
               : '— the seller keeps the right to sell it themselves and owe nothing; any other sale still owes the broker.'}
           </li>
         </ul>
+      </div>
       </div>
 
       <div style={{
