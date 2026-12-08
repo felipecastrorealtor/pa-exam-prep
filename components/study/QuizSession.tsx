@@ -505,9 +505,12 @@ export default function QuizSession({
             {/* Achievements unlocked */}
             {achievements.length > 0 && (
               <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4">
-                <p className="text-sm font-semibold text-amber-700 dark:text-amber-300 mb-2">
-                  🏆 {lang === 'es' ? 'Logros desbloqueados' : 'Achievements unlocked'}!
-                </p>
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Ollie pose="achievement" size={44} glow={false} />
+                  <p className="text-sm font-semibold text-amber-700 dark:text-amber-300">
+                    {lang === 'es' ? '¡Logros desbloqueados!' : 'Achievements unlocked!'}
+                  </p>
+                </div>
                 <div className="flex flex-wrap gap-2 justify-center">
                   {achievements.map((a) => (
                     <span key={a}

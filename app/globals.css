@@ -124,8 +124,16 @@ html, body {
     margin-bottom: 12px;
   }
 
-  /* Buttons */
-  .btn {
+  /* Buttons
+     The variants carry the base styles too: many screens (quiz result,
+     subscribe, admin) use `btn-primary` / `btn-ghost` without `btn`, and
+     rendered as square, unpadded boxes. Same specificity, so a variant's own
+     rules below (e.g. btn-ghost's border) still win over the base. */
+  .btn,
+  .btn-primary,
+  .btn-ghost,
+  .btn-danger,
+  .btn-success {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -178,6 +186,17 @@ html, body {
   .btn-sm {
     font-size: 0.78rem;
     padding: 6px 12px;
+  }
+
+  .btn:disabled,
+  .btn-primary:disabled,
+  .btn-ghost:disabled,
+  .btn-danger:disabled,
+  .btn-success:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
   }
 
   /* Inputs */

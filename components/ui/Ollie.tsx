@@ -129,3 +129,36 @@ export function OllieCard({
     </div>
   )
 }
+
+/**
+ * One pose per study unit (ids follow the book: Modern Real Estate Practice in
+ * Pennsylvania, units 1–22). Where two units share a theme they share a pose.
+ */
+const UNIT_POSE: Record<number, OlliePose> = {
+  1: 'house',        // Real Property and the Law
+  2: 'survey',       // Land-Use Controls and Property Development
+  3: 'search',       // Environmental Issues
+  4: 'math',         // Legal Descriptions
+  5: 'key',          // Interests in Real Estate
+  6: 'inspection',   // Forms of Ownership
+  7: 'taxes',        // Taxes and Liens
+  8: 'closing',      // Transfer of Title
+  9: 'review',       // Title Records
+  10: 'checklist',   // Real Estate Contracts
+  11: 'financing',   // Principles of Financing
+  12: 'law',         // PA Licensing Law
+  13: 'whiteboard',  // The Real Estate Business
+  14: 'headset',     // Brokerage
+  15: 'agency',      // Agency
+  16: 'protection',  // Ethics and Fair Housing
+  17: 'closing',     // Listing and Buyer Representation Contracts
+  18: 'checklist',   // Sales Contracts
+  19: 'financing',   // Financing the Transaction
+  20: 'math',        // Appraising
+  21: 'key',         // Closing the Transaction
+  22: 'house',       // Leasing and Property Management
+}
+
+export function unitPose(unitId: number): OlliePose {
+  return UNIT_POSE[unitId] ?? 'neutral'
+}

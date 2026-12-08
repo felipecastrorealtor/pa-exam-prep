@@ -1,6 +1,7 @@
 'use client'
 
 import Markdown from '@/components/ui/Markdown'
+import Ollie from '@/components/ui/Ollie'
 import { useState, useRef, useEffect } from 'react'
 
 type Msg = { role: 'user' | 'model'; text: string }
@@ -84,11 +85,7 @@ export default function AIConsultantPage() {
     <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - var(--top-h) - var(--nav-h) - 24px)' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)"
-          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
-          <path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7L19 15z"/>
-        </svg>
+        <Ollie pose="headset" size={60} priority />
         <div>
           <h1 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text)', margin: 0 }}>Consultor IA</h1>
           <p style={{ fontSize: '0.75rem', color: 'var(--text3)', margin: 0 }}>
@@ -105,10 +102,13 @@ export default function AIConsultantPage() {
             flexDirection: m.role === 'user' ? 'row-reverse' : 'row',
             alignItems: 'flex-start',
           }}>
+            {m.role === 'model' ? (
+              <Ollie pose="headset" size={40} glow={false} style={{ marginTop: -4 }} />
+            ) : (
             <div style={{
               width: 28, height: 28, borderRadius: '50%', flexShrink: 0,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: m.role === 'user' ? 'var(--accent)' : 'var(--surface2)',
+              background: 'var(--accent)',
               border: '1px solid var(--border)',
             }}>
               {m.role === 'user' ? (
@@ -116,11 +116,10 @@ export default function AIConsultantPage() {
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
                 </svg>
               ) : (
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
-                </svg>
+                null
               )}
             </div>
+            )}
             <div style={{
               maxWidth: '78%',
               background: m.role === 'user' ? 'var(--accent)' : 'var(--surface)',
@@ -139,7 +138,7 @@ export default function AIConsultantPage() {
 
         {loading && (
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', color: 'var(--text3)', fontSize: '0.82rem' }}>
-            <div style={{ width: 28, height: 28 }} />
+            <Ollie pose="thinking" size={40} glow={false} />
             Pensando…
           </div>
         )}

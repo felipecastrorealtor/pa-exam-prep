@@ -6,7 +6,7 @@ import AchievementIcon, { ACHIEVEMENT_KEYFRAMES } from '@/components/achievement
 import { achMeta, CAT_LABEL, CAT_ORDER, type AchCat } from '@/lib/achievements'
 import { currentLevel, nextLevel, xpProgress, levelIndex, calcReadiness } from '@/lib/levels'
 import Icon from '@/components/ui/Icon'
-import { OllieCard, type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
+import Ollie, { OllieCard, type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
 import { fetchAll } from '@/lib/supabase/fetchAll'
 
 export const metadata: Metadata = { title: 'Home — PA Exam Prep' }
@@ -353,8 +353,11 @@ export default async function HomePage() {
           </svg>
           {t('achieve')}
         </div>
-        <div style={{ fontSize: '0.85rem', color: 'var(--text2)', marginBottom: 12 }}>
-          {unlocked.size} / {achievements.length} {t('unlocked')}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <Ollie pose="achievement" size={56} glow="gold" />
+          <div style={{ fontSize: '0.85rem', color: 'var(--text2)' }}>
+            {unlocked.size} / {achievements.length} {t('unlocked')}
+          </div>
         </div>
 
         <div className="achievement-grid" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import Ollie from '@/components/ui/Ollie'
 
 interface GlossaryTerm {
   id: string
@@ -180,6 +181,8 @@ export default function GlossaryClient({ terms, initialLang }: Props) {
 
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <Ollie pose="search" size={64} priority style={{ marginLeft: -6 }} />
         <div>
           <h1 style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text)', margin: 0, letterSpacing: '-0.01em' }}>
             {lang === 'es' ? 'Glosario' : 'Glossary'}
@@ -189,6 +192,7 @@ export default function GlossaryClient({ terms, initialLang }: Props) {
               ? `${results.length} ${lang === 'es' ? 'de' : 'of'} ${terms.length} ${lang === 'es' ? 'términos' : 'terms'}`
               : `${terms.length} ${lang === 'es' ? 'términos' : 'terms'}`}
           </p>
+        </div>
         </div>
 
         <div style={{
@@ -276,7 +280,8 @@ export default function GlossaryClient({ terms, initialLang }: Props) {
       )}
 
       {searching && results.length === 0 && (
-        <div style={{ textAlign: 'center', padding: '48px 0', color: 'var(--text3)' }}>
+        <div style={{ textAlign: 'center', padding: '32px 0 48px', color: 'var(--text3)' }}>
+          <Ollie pose="surprised" size={112} style={{ margin: '0 auto 8px' }} />
           <p style={{ fontSize: '0.95rem', margin: '0 0 4px', color: 'var(--text2)' }}>
             {lang === 'es' ? 'Sin resultados para' : 'No results for'} “{search.trim()}”
           </p>

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import type { Metadata } from 'next'
 import Icon from '@/components/ui/Icon'
+import { OllieCard } from '@/components/ui/Ollie'
 import { fetchAll } from '@/lib/supabase/fetchAll'
 
 export const metadata: Metadata = { title: 'Progress — PA Exam Prep' }
@@ -26,6 +27,10 @@ const T = {
   weak:       { en: 'Weak Areas',           es: 'Áreas Débiles' },
   noWeak:     { en: 'No weak spots yet',    es: 'Sin puntos débiles todavía' },
   practice:   { en: 'Practice',             es: 'Practicar' },
+  ollieT:     { en: 'Here is how you are doing', es: 'Así vas' },
+  ollieMsg:   { en: '{m} of {n} questions mastered.', es: '{m} de {n} preguntas dominadas.' },
+  firstExam:  { en: 'Take your first mock exam to see your history here.',
+                es: 'Haz tu primer simulacro y aquí verás tu historial.' },
 }
 
 export default async function ProgressPage() {
@@ -112,6 +117,11 @@ export default async function ProgressPage() {
 
   return (
     <div>
+      {/* ── Professor Ollie ── */}
+      <OllieCard pose="whiteboard" title={t('ollieT')} size={96} priority>
+        {t('ollieMsg').replace('{m}', String(m[3])).replace('{n}', String(bankTotal))}
+      </OllieCard>
+
       {/* ── Overall stats ── */}
       <div className="card">
         <div className="card-title">{t('title')}</div>
@@ -188,7 +198,11 @@ export default async function ProgressPage() {
       <div className="card">
         <div className="card-title">{t('examHist')}</div>
         {(examSessions ?? []).length === 0 ? (
-          <div className="empty-state"><div className="empty-msg">{t('noExams')}</div></div>
+          <div className="empty-state" style={{ padding: '8px 8px' }}>
+            <OllieCard compact pose="thinking" size={72}>
+              <strong style={{ color: 'var(--text)' }}>{t('noExams')}</strong><br />{t('firstExam')}
+            </OllieCard>
+          </div>
         ) : (
           (examSessions ?? []).map((e) => {
             const p    = e.questions_answered > 0
@@ -231,7 +245,9 @@ export default async function ProgressPage() {
           {t('weak')}
         </div>
         {weak.length === 0 ? (
-          <div className="empty-state"><div className="empty-msg">{t('noWeak')}</div></div>
+          <div className="empty-state" style={{ padding: '8px 8px' }}>
+            <OllieCard compact pose="search" size={64} glow={false}>{t('noWeak')}</OllieCard>
+          </div>
         ) : (
           weak.map((w) => (
             <div className="weak-item" key={w.qid}>
