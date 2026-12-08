@@ -186,7 +186,7 @@ const C = {
     focus: 'Focus areas',
     quick: 'Quick practice', weak: 'Prioritise weak areas',
     scope: 'Scope', scopeVal: '★ Focus — essentials only',
-    units: 'Study Units', questions: 'questions',
+    units: 'Study Units', questions: 'questions', answeredOf: 'answered', accuracy: 'correct',
     mastery: 'Question mastery', mNew: 'New', mLearn: 'Learning', mImp: 'Improving', mMast: 'Mastered',
     exams: 'Mock exam history', weakAreas: 'Weak areas',
     wrong: 'wrong',
@@ -214,7 +214,7 @@ const C = {
     focus: 'Áreas de enfoque',
     quick: 'Práctica rápida', weak: 'Priorizar áreas débiles',
     scope: 'Alcance', scopeVal: '★ Foco — solo esenciales',
-    units: 'Unidades de Estudio', questions: 'preguntas',
+    units: 'Unidades de Estudio', questions: 'preguntas', answeredOf: 'respondidas', accuracy: 'de aciertos',
     mastery: 'Maestría de preguntas', mNew: 'Nueva', mLearn: 'Aprendiendo', mImp: 'Mejorando', mMast: 'Dominada',
     exams: 'Historial de simulacros', weakAreas: 'Áreas débiles',
     wrong: 'incorrectas',
@@ -239,8 +239,8 @@ export default function ScreenTour({ lang }: { lang: Lang }) {
     { id: 2,  name: names[1], pct: 85,  hit: '51/60', color: OK },
     { id: 3,  name: names[2], pct: 70,  hit: '42/60', color: WARN },
     { id: 4,  name: names[3], pct: 0,   hit: null,    color: TX3 },
-    { id: 12, name: names[4], pct: 45,  hit: '27/60',  color: WARN, pa: true },
-    { id: 15, name: names[5], pct: 52,  hit: '31/60', color: BAD },
+    { id: 12, name: names[4], pct: 45,  hit: '27/60',  color: BAD, pa: true },
+    { id: 15, name: names[5], pct: 52,  hit: '31/60', color: WARN },
   ]
 
   return (
@@ -436,9 +436,15 @@ function StudyScreen({ c, units }: {
               Unit {u.id}
             </div>
             <div style={{ fontSize: 10, fontWeight: 700, lineHeight: 1.25, margin: '3px 0 5px' }}>{u.name}</div>
-            <Bar pct={u.pct} color={u.color} />
-            <div style={{ fontSize: 8, color: TX3, marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
-              {u.hit ? `${u.pct}% — ${u.hit}` : `60 ${c.questions}`}
+            {/* Bar = questions covered out of 60; the % under it is accuracy. */}
+            <Bar pct={u.hit ? Math.round((parseInt(u.hit, 10) / 60) * 100) : 0} color={`linear-gradient(90deg,${ACC},${ACC2})`} />
+            <div style={{ fontSize: 8, color: TX3, marginTop: 3, lineHeight: 1.4, fontVariantNumeric: 'tabular-nums' }}>
+              {u.hit ? (
+                <>
+                  {u.hit} {c.answeredOf}<br />
+                  <span style={{ fontWeight: 700, color: u.color }}>{u.pct}%</span> {c.accuracy}
+                </>
+              ) : `60 ${c.questions}`}
             </div>
           </div>
         ))}

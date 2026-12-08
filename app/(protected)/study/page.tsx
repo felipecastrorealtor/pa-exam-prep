@@ -38,17 +38,24 @@ export default async function StudyPage() {
   // The student's own answers per unit
   const { data: attempts } = await fetchAll(() => supabase
     .from('question_attempts')
-    .select('question_id, attempts, correct, questions!inner(unit_id)')
+    .select('question_id, attempts, correct, questions!inner(unit_id, is_essential)')
     .eq('user_id', user.id)
     .order('question_id'))
 
-  const statsByUnit: Record<number, { t: number; c: number }> = {}
+  // One row per question the student has answered at least once. `attempts`
+  // and `correct` count every answer, repeats included, so they measure
+  // accuracy — not how many of the unit's questions have been covered.
+  const statsByUnit: Record<number, { t: number; c: number; seen: number; seenEss: number }> = {}
   for (const a of (attempts ?? []) as any[]) {
     const uid = a.questions?.unit_id
     if (!uid) continue
-    statsByUnit[uid] ??= { t: 0, c: 0 }
+    statsByUnit[uid] ??= { t: 0, c: 0, seen: 0, seenEss: 0 }
     statsByUnit[uid].t += a.attempts ?? 0
     statsByUnit[uid].c += a.correct ?? 0
+    if ((a.attempts ?? 0) > 0) {
+      statsByUnit[uid].seen += 1
+      if (a.questions?.is_essential) statsByUnit[uid].seenEss += 1
+    }
   }
 
   const rows: UnitRow[] = (units ?? []).map((u) => ({
@@ -62,6 +69,8 @@ export default async function StudyPage() {
     essentialCount: essentialByUnit[u.id] ?? 0,
     answered:       statsByUnit[u.id]?.t ?? 0,
     correct:        statsByUnit[u.id]?.c ?? 0,
+    seen:           statsByUnit[u.id]?.seen ?? 0,
+    seenEssential:  statsByUnit[u.id]?.seenEss ?? 0,
   }))
 
   return (
