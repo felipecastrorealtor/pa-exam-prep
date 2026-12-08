@@ -164,7 +164,7 @@ const OLLIE_ES: { pose: OlliePose; title: string; desc: string }[] = [
 type Feature = { icon: string; title: string; desc: string }
 
 const FEATURES_EN: Feature[] = [
-  { icon: 'questions', title: '440 Practice Questions',    desc: 'Organized by the 22 course units, each with an explanation of the right answer.' },
+  { icon: 'questions', title: '1,320 Practice Questions',  desc: 'Sixty for each of the 22 course units, each with an explanation of the right answer.' },
   { icon: 'flashcards', title: 'Smart Flashcards',         desc: "Leitner spaced-repetition system — focuses on what you don't know until you master it." },
   { icon: 'ai',         title: 'AI Explanations',          desc: 'Stuck on a concept? Ask the AI tutor for a plain-English breakdown, powered by Gemini.' },
   { icon: 'bilingual',  title: 'Bilingual — EN & ES',      desc: 'Full Spanish translation of every question, option, and explanation. Switch languages instantly.' },
@@ -172,7 +172,7 @@ const FEATURES_EN: Feature[] = [
   { icon: 'sync',       title: 'Cross-Device Sync',        desc: 'Study on your phone during lunch, continue on your laptop at night. All in sync.' },
 ]
 const FEATURES_ES: Feature[] = [
-  { icon: 'questions', title: '440 Preguntas de Práctica',       desc: 'Organizadas por las 22 unidades del curso, cada una con la explicación de la respuesta correcta.' },
+  { icon: 'questions', title: '1,320 Preguntas de Práctica',     desc: 'Sesenta por cada una de las 22 unidades del curso, cada una con la explicación de la respuesta correcta.' },
   { icon: 'flashcards', title: 'Flashcards Inteligentes',         desc: 'Sistema Leitner de repetición espaciada — se enfoca en lo que no sabes hasta que lo dominas.' },
   { icon: 'ai',         title: 'Explicaciones con IA',            desc: '¿Atascado en un concepto? Pídele al tutor de IA una explicación clara, impulsado por Gemini.' },
   { icon: 'bilingual',  title: 'Bilingüe — EN y ES',             desc: 'Traducción completa al español de cada pregunta, opción y explicación. Cambia de idioma al instante.' },
@@ -185,7 +185,7 @@ const T = {
     navSignIn: 'Sign in', navSignUp: 'Sign up',
     heroBadge: `${TRIAL_DAYS}-day free trial · No credit card required`,
     heroH1a: 'Get Ready to Pass the', heroH1b: 'PA Real Estate Exam',
-    heroSub: '440 practice questions with bilingual explanations, spaced-repetition flashcards, AI tutoring, and progress tracking — everything you need to walk in confident.',
+    heroSub: '1,320 practice questions with bilingual explanations, spaced-repetition flashcards, AI tutoring, and progress tracking — everything you need to walk in confident.',
     heroCta: `Start ${TRIAL_DAYS}-day free trial →`, heroSignIn: 'Sign in',
     heroPriceNote: '$20/month after trial · Cancel anytime',
     statsQ: 'Practice questions', statsU: 'Exam units covered', statsB: 'Bilingual EN + ES',
@@ -200,7 +200,7 @@ const T = {
     disclaimer: 'Real Estate PA Exam is an independent study tool. It is not affiliated with the Pennsylvania State Real Estate Commission, and it does not guarantee that you will pass the exam.',
     pricingHeading: 'Simple pricing', pricingSub: 'One plan. Everything included. Cancel anytime.',
     freePlan: 'Free Trial', freeDuration: `${TRIAL_DAYS} days`, freeNote: 'No credit card required',
-    freeFeatures: ['All 440 questions','Flashcards & glossary','Progress tracking','Bilingual EN/ES'],
+    freeFeatures: ['All 1,320 questions','Flashcards & glossary','Progress tracking','Bilingual EN/ES'],
     freeCta: 'Start free →',
     paidPlan: 'Monthly', paidPrice: '$20', paidPer: '/month', paidBadge: 'Most popular',
     paidFeatures: ['Everything in free trial','AI explanations (Gemini)','Unlimited sessions','Cross-device sync'],
@@ -215,7 +215,7 @@ const T = {
     navSignIn: 'Iniciar sesión', navSignUp: 'Registrarse',
     heroBadge: `Prueba de ${TRIAL_DAYS} días · Sin tarjeta de crédito`,
     heroH1a: 'Prepárate para Pasar el', heroH1b: 'Examen Inmobiliario de PA',
-    heroSub: '440 preguntas de práctica con explicaciones bilingües, flashcards de repetición espaciada, tutoría con IA y seguimiento de progreso — todo lo que necesitas para entrar con confianza.',
+    heroSub: '1,320 preguntas de práctica con explicaciones bilingües, flashcards de repetición espaciada, tutoría con IA y seguimiento de progreso — todo lo que necesitas para entrar con confianza.',
     heroCta: `Comenzar prueba de ${TRIAL_DAYS} días →`, heroSignIn: 'Iniciar sesión',
     heroPriceNote: '$20/mes después de la prueba · Cancela en cualquier momento',
     statsQ: 'Preguntas de práctica', statsU: 'Unidades del examen', statsB: 'Bilingüe EN + ES',
@@ -230,7 +230,7 @@ const T = {
     disclaimer: 'Real Estate PA Exam es una herramienta de estudio independiente. No está afiliada a la Comisión Estatal de Bienes Raíces de Pensilvania y no garantiza que apruebes el examen.',
     pricingHeading: 'Precios simples', pricingSub: 'Un plan. Todo incluido. Cancela en cualquier momento.',
     freePlan: 'Prueba Gratuita', freeDuration: `${TRIAL_DAYS} días`, freeNote: 'Sin tarjeta de crédito requerida',
-    freeFeatures: ['Las 440 preguntas','Flashcards y glosario','Seguimiento de progreso','Bilingüe EN/ES'],
+    freeFeatures: ['Las 1,320 preguntas','Flashcards y glosario','Seguimiento de progreso','Bilingüe EN/ES'],
     freeCta: 'Comenzar gratis →',
     paidPlan: 'Mensual', paidPrice: '$20', paidPer: '/mes', paidBadge: 'Más popular',
     paidFeatures: ['Todo en la prueba gratuita','Explicaciones con IA (Gemini)','Sesiones ilimitadas','Sincronización multidispositivo'],
@@ -316,7 +316,7 @@ export default function LandingContent() {
       {/* Stats */}
       <section style={{ borderTop: '1px solid rgba(255,255,255,.07)', borderBottom: '1px solid rgba(255,255,255,.07)', background: 'rgba(255,255,255,.02)' }}>
         <div style={{ maxWidth: 896, margin: '0 auto', padding: '32px 20px', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)' }}>
-          {([{ val: '440', label: t.statsQ }, { val: '22', label: t.statsU }, { val: '100%', label: t.statsB }] as const).map(({ val, label }, i) => (
+          {([{ val: '1,320', label: t.statsQ }, { val: '22', label: t.statsU }, { val: '100%', label: t.statsB }] as const).map(({ val, label }, i) => (
             <div key={label} style={{ textAlign: 'center', padding: '0 16px', borderRight: i < 2 ? '1px solid rgba(255,255,255,.07)' : 'none' }}>
               <p style={{ fontSize: 'clamp(1.8rem,4vw,2.4rem)', fontWeight: 900, color: '#fff', fontVariantNumeric: 'tabular-nums', margin: 0 }}>{val}</p>
               <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: 4 }}>{label}</p>

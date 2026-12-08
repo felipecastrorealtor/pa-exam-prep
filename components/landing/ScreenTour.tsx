@@ -173,7 +173,7 @@ const C = {
     example: 'Example',
     caps: [
       'Professor Ollie greets you, then the one number that matters: how ready you are, and what is dragging you down.',
-      'Twenty-two units, twenty questions each — and a badge marking what is Pennsylvania law, not national theory.',
+      'Twenty-two units, sixty questions each — and a badge marking what is Pennsylvania law, not national theory.',
       'The same app in Spanish. The technical term stays in English on both sides, because that is how the exam asks it.',
       'Every question carries a mastery level, so "I studied today" turns into a number that moves.',
       'The thing a textbook cannot do: answer the question behind the wrong answer, at eleven at night.',
@@ -201,7 +201,7 @@ const C = {
     example: 'Ejemplo',
     caps: [
       'El Profesor Ollie te saluda y luego el número que importa: qué tan listo estás y qué te está frenando.',
-      'Veintidós unidades, veinte preguntas cada una — y una insignia que marca lo que es ley de Pensilvania, no teoría nacional.',
+      'Veintidós unidades, sesenta preguntas cada una — y una insignia que marca lo que es ley de Pensilvania, no teoría nacional.',
       'La misma app en español. El término técnico se queda en inglés de los dos lados, porque así lo pregunta el examen.',
       'Cada pregunta lleva un nivel de dominio, así "hoy estudié" se vuelve un número que se mueve.',
       'Lo que un libro no puede hacer: responder la duda detrás de la respuesta equivocada, a las once de la noche.',
@@ -235,12 +235,12 @@ export default function ScreenTour({ lang }: { lang: Lang }) {
   const names = UNIT_NAMES[lang]
 
   const units = [
-    { id: 1,  name: names[0], pct: 100, hit: '20/20', color: OK },
-    { id: 2,  name: names[1], pct: 85,  hit: '17/20', color: OK },
-    { id: 3,  name: names[2], pct: 70,  hit: '14/20', color: WARN },
+    { id: 1,  name: names[0], pct: 100, hit: '60/60', color: OK },
+    { id: 2,  name: names[1], pct: 85,  hit: '51/60', color: OK },
+    { id: 3,  name: names[2], pct: 70,  hit: '42/60', color: WARN },
     { id: 4,  name: names[3], pct: 0,   hit: null,    color: TX3 },
-    { id: 12, name: names[4], pct: 45,  hit: '9/20',  color: WARN, pa: true },
-    { id: 15, name: names[5], pct: 52,  hit: '11/21', color: BAD },
+    { id: 12, name: names[4], pct: 45,  hit: '27/60',  color: WARN, pa: true },
+    { id: 15, name: names[5], pct: 52,  hit: '31/60', color: BAD },
   ]
 
   return (
@@ -441,7 +441,7 @@ function StudyScreen({ c, units }: {
             </div>
             <Bar pct={u.pct} color={u.color} />
             <div style={{ fontSize: 8, color: TX3, marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>
-              {u.hit ? `${u.pct}% — ${u.hit}` : `20 ${c.questions}`}
+              {u.hit ? `${u.pct}% — ${u.hit}` : `60 ${c.questions}`}
             </div>
           </div>
         ))}
