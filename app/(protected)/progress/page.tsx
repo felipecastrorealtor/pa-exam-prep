@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import type { Metadata } from 'next'
 import Icon from '@/components/ui/Icon'
+import { fetchAll } from '@/lib/supabase/fetchAll'
 
 export const metadata: Metadata = { title: 'Progress — PA Exam Prep' }
 export const dynamic = 'force-dynamic'
@@ -44,9 +45,9 @@ export default async function ProgressPage() {
         .eq('user_id', user.id).single(),
       supabase.from('units')
         .select('id, title_en, title_es').eq('enabled', true).order('sort_order'),
-      supabase.from('question_attempts')
+      fetchAll(() => supabase.from('question_attempts')
         .select('question_id, attempts, correct, mastery, questions!inner(unit_id, legacy_id, question_en)')
-        .eq('user_id', user.id),
+        .eq('user_id', user.id).order('question_id')),
       supabase.from('study_sessions')
         .select('id, questions_answered, correct, duration_sec, score_pct, completed_at')
         .eq('user_id', user.id).eq('session_type', 'exam')

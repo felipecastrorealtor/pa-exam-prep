@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import type { Metadata } from 'next'
 import StudyLauncher, { type UnitRow } from '@/components/study/StudyLauncher'
+import { fetchAll } from '@/lib/supabase/fetchAll'
 
 export const metadata: Metadata = { title: 'Study — PA Real Estate Prep' }
 export const dynamic = 'force-dynamic'
@@ -24,8 +25,8 @@ export default async function StudyPage() {
   // Two counts per unit, because the number a student needs depends on the
   // scope they study in: everything enabled, and of those, the ones an admin
   // marked essential. Focus mode shows the second.
-  const { data: allQuestions } = await supabase
-    .from('questions').select('id, unit_id, is_essential').eq('enabled', true)
+  const { data: allQuestions } = await fetchAll(() => supabase
+    .from('questions').select('id, unit_id, is_essential').eq('enabled', true).order('id'))
 
   const countByUnit: Record<number, number> = {}
   const essentialByUnit: Record<number, number> = {}
@@ -35,10 +36,11 @@ export default async function StudyPage() {
   }
 
   // The student's own answers per unit
-  const { data: attempts } = await supabase
+  const { data: attempts } = await fetchAll(() => supabase
     .from('question_attempts')
-    .select('attempts, correct, questions!inner(unit_id)')
+    .select('question_id, attempts, correct, questions!inner(unit_id)')
     .eq('user_id', user.id)
+    .order('question_id'))
 
   const statsByUnit: Record<number, { t: number; c: number }> = {}
   for (const a of (attempts ?? []) as any[]) {

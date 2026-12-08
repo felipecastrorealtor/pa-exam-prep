@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { fetchAll } from '@/lib/supabase/fetchAll'
 
 /**
  * Everything the admin dashboard shows, loaded in one place.
@@ -318,7 +319,7 @@ async function loadLearning(supabase: DB, start: Date) {
   const [progressRes, sessionRes, attemptRes, unitRes, reportRes, questionCountRes] = await Promise.all([
     supabase.from('user_progress').select('total_questions, total_correct, daily_streak'),
     supabase.from('study_sessions').select('duration_sec, questions_answered, started_at').gte('started_at', start.toISOString()),
-    supabase.from('question_attempts').select('question_id, attempts, correct, questions!inner(unit_id, legacy_id, question_en)'),
+    fetchAll(() => supabase.from('question_attempts').select('user_id, question_id, attempts, correct, questions!inner(unit_id, legacy_id, question_en)').order('user_id').order('question_id')),
     supabase.from('units').select('id, title_en'),
     supabase.from('error_reports').select('question_id').not('question_id', 'is', null),
     supabase.from('questions').select('id', { count: 'exact', head: true }).eq('enabled', true),

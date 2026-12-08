@@ -2,6 +2,7 @@ import { notFound, redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import type { Metadata } from 'next'
 import QuizSession from '@/components/study/QuizSession'
+import { fetchAll } from '@/lib/supabase/fetchAll'
 
 interface Props {
   params: { unitId: string }
@@ -75,13 +76,17 @@ export default async function UnitStudyPage({ params, searchParams }: Props) {
   // whole units; `essentialsOnly` is about which questions inside them Focus
   // serves. The fallback below relaxes the second one and never the first.
   async function load(opts: { essentialsOnly: boolean; skipExcluded: boolean }) {
-    let q = supabase.from('questions').select(SELECT).eq('enabled', true)
-    if (!isAll) q = q.eq('unit_id', unitId)
-    if (opts.essentialsOnly) q = q.eq('is_essential', true)
-    if (opts.skipExcluded && isAll && focusSkip.length) {
-      q = q.not('unit_id', 'in', `(${focusSkip.join(',')})`)
+    const build = () => {
+      let q = supabase.from('questions').select(SELECT).eq('enabled', true)
+      if (!isAll) q = q.eq('unit_id', unitId)
+      if (opts.essentialsOnly) q = q.eq('is_essential', true)
+      if (opts.skipExcluded && isAll && focusSkip.length) {
+        q = q.not('unit_id', 'in', `(${focusSkip.join(',')})`)
+      }
+      return q
     }
-    const { data } = await q.order('unit_id').order('legacy_id')
+    // Read in pages: "All units" is larger than one 1,000-row response.
+    const { data } = await fetchAll(() => build().order('unit_id').order('legacy_id').order('id'))
     return data
   }
 
@@ -100,11 +105,13 @@ export default async function UnitStudyPage({ params, searchParams }: Props) {
   if (!questions || questions.length === 0) notFound()
 
   // ── Prior attempts drive both the mastery dots and the adaptive ordering ──
-  const { data: attempts } = await supabase
+  // All of this student's attempts, read in pages and matched locally. A long
+  // `in (...)` list of 1,000+ ids would make the request URL too long.
+  const { data: attempts } = await fetchAll<{ question_id: string; attempts: number; correct: number; mastery: number }>(() => supabase
     .from('question_attempts')
     .select('question_id, attempts, correct, mastery')
     .eq('user_id', user.id)
-    .in('question_id', questions.map((q) => q.id))
+    .order('question_id'))
 
   const attemptMap: Record<string, { attempts: number; correct: number; mastery: number }> = {}
   for (const a of attempts ?? []) {

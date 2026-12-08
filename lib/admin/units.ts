@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AdminUnit } from '@/components/admin/UnitToggleList'
+import { fetchAll } from '@/lib/supabase/fetchAll'
 
 /**
  * Every unit, with its question count and how many of those are marked
@@ -14,7 +15,7 @@ export async function loadAdminUnits(
 ): Promise<AdminUnit[]> {
   const [{ data: units }, { data: questions }] = await Promise.all([
     supabase.from('units').select('id, title_en, title_es, enabled, focus_enabled, sort_order').order('sort_order'),
-    supabase.from('questions').select('unit_id, is_essential').eq('enabled', true),
+    fetchAll(() => supabase.from('questions').select('id, unit_id, is_essential').eq('enabled', true).order('id')),
   ])
 
   const total: Record<number, number> = {}

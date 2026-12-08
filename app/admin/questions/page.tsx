@@ -2,6 +2,7 @@ import { createClient, createAdminClient } from '@/lib/supabase/server'
 import QuestionEditor, { type AdminQuestion } from '@/components/admin/QuestionEditor'
 import UnitToggleList, { type AdminUnit } from '@/components/admin/UnitToggleList'
 import { loadAdminUnits } from '@/lib/admin/units'
+import { fetchAll } from '@/lib/supabase/fetchAll'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,7 +14,7 @@ export default async function AdminQuestionsPage() {
     .select('id, title_en')
     .order('id')
 
-  const { data: questions } = await supabase
+  const { data: questions } = await fetchAll(() => supabase
     .from('questions')
     .select(`
       id, unit_id, legacy_id,
@@ -25,7 +26,7 @@ export default async function AdminQuestionsPage() {
     `)
     .order('unit_id')
     .order('legacy_id')
-    .limit(1000)
+    .order('id'))
 
   const rows: AdminQuestion[] = (questions ?? []).map((q: Record<string, any>) => {
     const t = (Array.isArray(q.question_translations)

@@ -6,6 +6,7 @@ import AchievementIcon, { ACHIEVEMENT_KEYFRAMES } from '@/components/achievement
 import { achMeta, CAT_LABEL, CAT_ORDER, type AchCat } from '@/lib/achievements'
 import { currentLevel, nextLevel, xpProgress, levelIndex, calcReadiness } from '@/lib/levels'
 import Icon from '@/components/ui/Icon'
+import { fetchAll } from '@/lib/supabase/fetchAll'
 
 export const metadata: Metadata = { title: 'Home — PA Exam Prep' }
 export const dynamic = 'force-dynamic'
@@ -66,8 +67,8 @@ export default async function HomePage() {
 
   const [{ data: attempts }, { data: sessions }, { data: allAch }, { data: unlockedRows }] =
     await Promise.all([
-      supabase.from('question_attempts')
-        .select('attempts, correct, questions!inner(unit_id)').eq('user_id', user.id),
+      fetchAll(() => supabase.from('question_attempts')
+        .select('question_id, attempts, correct, questions!inner(unit_id)').eq('user_id', user.id).order('question_id')),
       supabase.from('study_sessions')
         .select('id, questions_answered, correct, completed_at, started_at')
         .eq('user_id', user.id).order('started_at', { ascending: false }).limit(7),
