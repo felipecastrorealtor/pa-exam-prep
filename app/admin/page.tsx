@@ -50,6 +50,13 @@ export default async function AdminDashboard({
   ] : []
 
   const needsAttention = attentionItems.filter((i) => i.n > 0)
+  const openReports = d.attention?.openReports ?? 0
+
+  // Unread legal changes from the monthly watch (table exists after migration 014).
+  const legalRes = await (supabase as any)
+    .from('legal_watch_runs').select('id', { count: 'exact', head: true })
+    .gt('changes', 0).is('acknowledged_at', null)
+  const legalChanges: number = legalRes.error ? 0 : legalRes.count ?? 0
 
   return (
     <div className="space-y-8">
@@ -80,6 +87,30 @@ export default async function AdminDashboard({
           ))}
         </nav>
       </div>
+
+      {/* ── Things a person must look at, above everything else ── */}
+      {openReports > 0 && (
+        <Link
+          href="/admin/reports"
+          className="flex items-center justify-between gap-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-5 py-4 shadow-sm transition-colors"
+        >
+          <span className="font-semibold">
+            {openReports} student report{openReports === 1 ? '' : 's'} waiting for you
+          </span>
+          <span className="text-sm font-medium underline underline-offset-2">Review now →</span>
+        </Link>
+      )}
+      {legalChanges > 0 && (
+        <Link
+          href="/admin/legal-watch"
+          className="flex items-center justify-between gap-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white px-5 py-4 shadow-sm transition-colors"
+        >
+          <span className="font-semibold">
+            The monthly legal watch found a change that may affect questions
+          </span>
+          <span className="text-sm font-medium underline underline-offset-2">See Legal Watch →</span>
+        </Link>
+      )}
 
       {d.failed.length > 0 && (
         <p className="text-sm text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 rounded-lg px-4 py-3">
