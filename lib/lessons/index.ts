@@ -10,6 +10,7 @@ import { U9_QUESTION_SECTIONS } from './u09-question-sections'
 import { U10_QUESTION_SECTIONS } from './u10-question-sections'
 import { U11_QUESTION_SECTIONS } from './u11-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
+import { U13_QUESTION_SECTIONS } from './u13-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -202,6 +203,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '12.8', titleEn: 'Discipline and the Recovery Fund',   titleEs: 'Disciplina y Recovery Fund' },
     ],
     questionSections: U12_QUESTION_SECTIONS,
+  },
+  13: {
+    unitId: 13,
+    sections: [
+      { id: '13.1', titleEn: "The specializations", titleEs: "Las especialidades" },
+      { id: '13.2', titleEn: "How a brokerage works", titleEs: "Cómo funciona una correduría" },
+      { id: '13.3', titleEn: "Professional organizations", titleEs: "Organizaciones profesionales" },
+      { id: '13.4', titleEn: "Consumer protection laws", titleEs: "Leyes de protección al consumidor" },
+      { id: '13.5', titleEn: "Kinds of property", titleEs: "Tipos de propiedad" },
+      { id: '13.6', titleEn: "How the market works", titleEs: "Cómo funciona el mercado" },
+      { id: '13.7', titleEn: "Owning and investing", titleEs: "Ser dueño e invertir" },
+      { id: '13.8', titleEn: "Insurance", titleEs: "Los seguros" },
+    ],
+    questionSections: U13_QUESTION_SECTIONS,
   },
 }
 
