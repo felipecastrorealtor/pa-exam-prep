@@ -305,39 +305,54 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
       </div>
 
       {/* ── Lessons (beta): read + listen ── */}
-      {Object.keys(LESSONS).map((k) => {
-        const id = Number(k)
-        const u = units.find((x) => x.id === id)
-        if (!u) return null
+      {(() => {
+        const lessonUnits = Object.keys(LESSONS)
+          .map(Number)
+          .filter((id) => units.some((u) => u.id === id))
+          .sort((a, b) => a - b)
+        if (lessonUnits.length === 0) return null
         return (
-          <a
-            key={`lesson-${id}`}
-            href={`/study/${id}/lesson`}
+          <div
             className="card"
             style={{
-              display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', marginBottom: 12,
+              padding: '12px 14px', marginBottom: 12,
               border: '1px solid rgba(245,158,11,0.45)',
               background: 'linear-gradient(135deg, rgba(245,158,11,0.10), rgba(124,92,252,0.08))',
             }}
           >
-            <div style={{ fontSize: '1.6rem', lineHeight: 1 }} aria-hidden>🎧</div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text)' }}>
-                  {lang === 'es' ? `Nuevo: lección con audio · Unidad ${id}` : `New: lesson with audio · Unit ${id}`}
-                </span>
-                <BetaBadge lang={lang} />
-              </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text3)', marginTop: 3, lineHeight: 1.4 }}>
-                {lang === 'es'
-                  ? 'Lee el capítulo o escúchalo con Rosa y Leo, en inglés o en español.'
-                  : 'Read the chapter or listen to Rosa and Leo, in English or Spanish.'}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ fontSize: '1.6rem', lineHeight: 1 }} aria-hidden>🎧</div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text)' }}>
+                    {lang === 'es' ? 'Nuevo: lecciones con audio' : 'New: lessons with audio'}
+                  </span>
+                  <BetaBadge lang={lang} />
+                </div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text3)', marginTop: 3, lineHeight: 1.4 }}>
+                  {lang === 'es'
+                    ? 'Lee el capítulo o escúchalo con Rosa y Leo, en inglés o en español.'
+                    : 'Read the chapter or listen to Rosa and Leo, in English or Spanish.'}
+                </div>
               </div>
             </div>
-            <span style={{ color: 'var(--text3)', fontSize: '1.1rem' }} aria-hidden>›</span>
-          </a>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
+              {lessonUnits.map((id) => (
+                <a
+                  key={`lesson-${id}`}
+                  href={`/study/${id}/lesson`}
+                  style={{
+                    fontSize: '0.78rem', fontWeight: 700, padding: '6px 12px', borderRadius: 999,
+                    border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
+                  }}
+                >
+                  {lang === 'es' ? `Unidad ${id}` : `Unit ${id}`} ›
+                </a>
+              ))}
+            </div>
+          </div>
         )
-      })}
+      })()}
 
       {/* ── Unit grid ── */}
       <div className="section-header" style={{ marginBottom: 8, marginTop: 4 }}>

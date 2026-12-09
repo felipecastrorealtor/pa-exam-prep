@@ -1,7 +1,8 @@
+import { U1_QUESTION_SECTIONS } from './u01-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
- * Lessons (read + listen) per unit. Beta: only Unit 12 has one so far.
+ * Lessons (read + listen) per unit. Beta: units are added one at a time.
  *
  * The lesson text and the audio live in the private Supabase Storage bucket
  * `lesson-content`, never in this repository, so paid content is only served
@@ -24,6 +25,20 @@ export interface LessonUnit {
 export const LESSON_BUCKET = 'lesson-content'
 
 export const LESSONS: Record<number, LessonUnit> = {
+  1: {
+    unitId: 1,
+    sections: [
+      { id: '1.1', titleEn: 'Land, real estate, real property',  titleEs: 'Land, real estate, real property' },
+      { id: '1.2', titleEn: 'The bundle of rights',              titleEs: 'El bundle of rights' },
+      { id: '1.3', titleEn: 'Surface, subsurface, air, water',   titleEs: 'Superficie, subsuelo, aire, agua' },
+      { id: '1.4', titleEn: 'Real vs. personal property',        titleEs: 'Propiedad real y personal' },
+      { id: '1.5', titleEn: 'Fixtures and trade fixtures',       titleEs: 'Fixtures y trade fixtures' },
+      { id: '1.6', titleEn: 'Characteristics of land',           titleEs: 'Características de la tierra' },
+      { id: '1.7', titleEn: 'The law and the licensee',          titleEs: 'La ley y el licenciado' },
+      { id: '1.8', titleEn: 'Coal country: mine subsidence',     titleEs: 'Zona de carbón: hundimiento por minas' },
+    ],
+    questionSections: U1_QUESTION_SECTIONS,
+  },
   12: {
     unitId: 12,
     sections: [
