@@ -12,6 +12,7 @@ import { U11_QUESTION_SECTIONS } from './u11-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 import { U13_QUESTION_SECTIONS } from './u13-question-sections'
 import { U14_QUESTION_SECTIONS } from './u14-question-sections'
+import { U15_QUESTION_SECTIONS } from './u15-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -232,6 +233,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '14.8', titleEn: 'Calls and emails', titleEs: 'Llamadas y correos' },
     ],
     questionSections: U14_QUESTION_SECTIONS,
+  },
+  15: {
+    unitId: 15,
+    sections: [
+      { id: '15.1', titleEn: 'Clients, customers and kinds of agents', titleEs: 'Clientes, consumidores y clases de agentes' },
+      { id: '15.2', titleEn: 'How agency is created', titleEs: 'Cómo nace una agencia' },
+      { id: '15.3', titleEn: 'Fiduciary duties', titleEs: 'Deberes fiduciarios' },
+      { id: '15.4', titleEn: 'The Consumer Notice and written agreements', titleEs: 'El Aviso al Consumidor y los contratos escritos' },
+      { id: '15.5', titleEn: 'Dual and designated agency', titleEs: 'Agencia dual y agencia designada' },
+      { id: '15.6', titleEn: 'Subagents and transaction licensees', titleEs: 'Subagentes y licenciados de transacción' },
+      { id: '15.7', titleEn: 'Offers, defects and liability', titleEs: 'Ofertas, defectos y responsabilidad' },
+      { id: '15.8', titleEn: 'How agency ends', titleEs: 'Cómo termina una agencia' },
+    ],
+    questionSections: U15_QUESTION_SECTIONS,
   },
 }
 
