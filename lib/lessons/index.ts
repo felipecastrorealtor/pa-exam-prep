@@ -7,6 +7,7 @@ import { U6_QUESTION_SECTIONS } from './u06-question-sections'
 import { U7_QUESTION_SECTIONS } from './u07-question-sections'
 import { U8_QUESTION_SECTIONS } from './u08-question-sections'
 import { U9_QUESTION_SECTIONS } from './u09-question-sections'
+import { U10_QUESTION_SECTIONS } from './u10-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -158,6 +159,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '9.8', titleEn: "The UCC", titleEs: "El UCC" },
     ],
     questionSections: U9_QUESTION_SECTIONS,
+  },
+  10: {
+    unitId: 10,
+    sections: [
+      { id: '10.1', titleEn: "Kinds of contracts", titleEs: "Tipos de contratos" },
+      { id: '10.2', titleEn: "The essential elements", titleEs: "Los elementos esenciales" },
+      { id: '10.3', titleEn: "Valid, void, voidable, unenforceable", titleEs: "Válido, nulo, anulable, no exigible" },
+      { id: '10.4', titleEn: "Offer and acceptance", titleEs: "Oferta y aceptación" },
+      { id: '10.5', titleEn: "The agreement of sale", titleEs: "El contrato de compraventa" },
+      { id: '10.6', titleEn: "Putting it in writing", titleEs: "Ponerlo por escrito" },
+      { id: '10.7', titleEn: "Assignment, novation and discharge", titleEs: "Cesión, novación y terminación" },
+      { id: '10.8', titleEn: "Breach and remedies", titleEs: "Incumplimiento y remedios" },
+    ],
+    questionSections: U10_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
