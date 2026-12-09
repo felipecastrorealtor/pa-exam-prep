@@ -18,6 +18,7 @@ import { U17_QUESTION_SECTIONS } from './u17-question-sections'
 import { U18_QUESTION_SECTIONS } from './u18-question-sections'
 import { U19_QUESTION_SECTIONS } from './u19-question-sections'
 import { U20_QUESTION_SECTIONS } from './u20-question-sections'
+import { U21_QUESTION_SECTIONS } from './u21-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -322,6 +323,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '20.8', titleEn: 'Who may value property in Pennsylvania', titleEs: 'Quién puede valorar propiedades en Pennsylvania' },
     ],
     questionSections: U20_QUESTION_SECTIONS,
+  },
+  21: {
+    unitId: 21,
+    sections: [
+      { id: '21.1', titleEn: 'Getting to settlement', titleEs: 'Camino al cierre' },
+      { id: '21.2', titleEn: 'RESPA', titleEs: 'RESPA' },
+      { id: '21.3', titleEn: 'TRID: Loan Estimate and Closing Disclosure', titleEs: 'TRID: Loan Estimate y Closing Disclosure' },
+      { id: '21.4', titleEn: 'Transfer tax and IRS rules', titleEs: 'Impuesto de transferencia y reglas del IRS' },
+      { id: '21.5', titleEn: 'Debits and credits', titleEs: 'Débitos y créditos' },
+      { id: '21.6', titleEn: 'Prorations: the basics', titleEs: 'Prorrateos: lo básico' },
+      { id: '21.7', titleEn: 'Proration math', titleEs: 'Cuentas de prorrateo' },
+      { id: '21.8', titleEn: "Cash to close and seller's net", titleEs: 'Efectivo para cerrar y ganancia neta del vendedor' },
+    ],
+    questionSections: U21_QUESTION_SECTIONS,
   },
 }
 
