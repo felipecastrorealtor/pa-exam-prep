@@ -14,6 +14,7 @@ import { U13_QUESTION_SECTIONS } from './u13-question-sections'
 import { U14_QUESTION_SECTIONS } from './u14-question-sections'
 import { U15_QUESTION_SECTIONS } from './u15-question-sections'
 import { U16_QUESTION_SECTIONS } from './u16-question-sections'
+import { U17_QUESTION_SECTIONS } from './u17-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -262,6 +263,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '16.8', titleEn: "Fair lending, Megan's Law and the Code of Ethics", titleEs: 'Préstamos justos, la Ley de Megan y el Código de Ética' },
     ],
     questionSections: U16_QUESTION_SECTIONS,
+  },
+  17: {
+    unitId: 17,
+    sections: [
+      { id: '17.1', titleEn: 'Kinds of listings', titleEs: 'Tipos de listado' },
+      { id: '17.2', titleEn: 'Pennsylvania rules for exclusive listings', titleEs: 'Reglas de Pennsylvania para los listados exclusivos' },
+      { id: '17.3', titleEn: 'What every written agreement must say', titleEs: 'Lo que todo contrato escrito tiene que decir' },
+      { id: '17.4', titleEn: 'Pricing and the CMA', titleEs: 'El precio y el CMA' },
+      { id: '17.5', titleEn: 'Listing math', titleEs: 'Cálculos del listado' },
+      { id: '17.6', titleEn: 'How a listing ends', titleEs: 'Cómo termina un listado' },
+      { id: '17.7', titleEn: 'Buyer representation agreements', titleEs: 'Contratos de representación del comprador' },
+      { id: '17.8', titleEn: 'Disclosures and marketing', titleEs: 'Divulgaciones y promoción' },
+    ],
+    questionSections: U17_QUESTION_SECTIONS,
   },
 }
 
