@@ -1,6 +1,7 @@
 import { U1_QUESTION_SECTIONS } from './u01-question-sections'
 import { U2_QUESTION_SECTIONS } from './u02-question-sections'
 import { U3_QUESTION_SECTIONS } from './u03-question-sections'
+import { U4_QUESTION_SECTIONS } from './u04-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -68,6 +69,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '3.8', titleEn: 'CERCLA, Superfund and brownfields',  titleEs: 'CERCLA, Superfund y brownfields' },
     ],
     questionSections: U3_QUESTION_SECTIONS,
+  },
+  4: {
+    unitId: 4,
+    sections: [
+      { id: '4.1', titleEn: 'Why a legal description',            titleEs: 'Por qué una descripción legal' },
+      { id: '4.2', titleEn: 'Metes and bounds',                   titleEs: 'Metes and bounds' },
+      { id: '4.3', titleEn: 'The rectangular survey system',      titleEs: 'Agrimensura rectangular' },
+      { id: '4.4', titleEn: 'Reading section fractions',          titleEs: 'Fracciones de sección' },
+      { id: '4.5', titleEn: 'Lot and block',                      titleEs: 'Lot and block (lote y manzana)' },
+      { id: '4.6', titleEn: 'Surveys',                            titleEs: 'Los surveys' },
+      { id: '4.7', titleEn: 'Datum, benchmarks and air lots',     titleEs: 'Datum, benchmarks y air lots' },
+      { id: '4.8', titleEn: 'Land math',                          titleEs: 'Cuentas de terrenos' },
+    ],
+    questionSections: U4_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
