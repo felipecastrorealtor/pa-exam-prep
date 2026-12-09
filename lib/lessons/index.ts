@@ -16,6 +16,7 @@ import { U15_QUESTION_SECTIONS } from './u15-question-sections'
 import { U16_QUESTION_SECTIONS } from './u16-question-sections'
 import { U17_QUESTION_SECTIONS } from './u17-question-sections'
 import { U18_QUESTION_SECTIONS } from './u18-question-sections'
+import { U19_QUESTION_SECTIONS } from './u19-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -292,6 +293,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '18.8', titleEn: 'Disclosure and fraud', titleEs: 'Divulgación y fraude' },
     ],
     questionSections: U18_QUESTION_SECTIONS,
+  },
+  19: {
+    unitId: 19,
+    sections: [
+      { id: '19.1', titleEn: 'Qualifying the buyer', titleEs: 'Cómo se califica al comprador' },
+      { id: '19.2', titleEn: 'Conventional loans', titleEs: 'Préstamos convencionales' },
+      { id: '19.3', titleEn: 'Government loans', titleEs: 'Préstamos del gobierno' },
+      { id: '19.4', titleEn: 'Payment plans', titleEs: 'Planes de pago' },
+      { id: '19.5', titleEn: 'Special mortgages', titleEs: 'Hipotecas especiales' },
+      { id: '19.6', titleEn: 'TRID and Regulation Z', titleEs: 'TRID y la Regulación Z' },
+      { id: '19.7', titleEn: 'Fair lending laws', titleEs: 'Leyes de préstamos justos' },
+      { id: '19.8', titleEn: 'Short sales and mortgage fraud', titleEs: 'Ventas en corto y fraude hipotecario' },
+    ],
+    questionSections: U19_QUESTION_SECTIONS,
   },
 }
 
