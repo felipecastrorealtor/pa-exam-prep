@@ -6,6 +6,7 @@ import { U5_QUESTION_SECTIONS } from './u05-question-sections'
 import { U6_QUESTION_SECTIONS } from './u06-question-sections'
 import { U7_QUESTION_SECTIONS } from './u07-question-sections'
 import { U8_QUESTION_SECTIONS } from './u08-question-sections'
+import { U9_QUESTION_SECTIONS } from './u09-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -143,6 +144,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '8.8', titleEn: "Transfer at death", titleEs: "La transferencia al morir" },
     ],
     questionSections: U8_QUESTION_SECTIONS,
+  },
+  9: {
+    unitId: 9,
+    sections: [
+      { id: '9.1', titleEn: "Recording", titleEs: "El registro" },
+      { id: '9.2', titleEn: "Notice", titleEs: "El aviso" },
+      { id: '9.3', titleEn: "The title search", titleEs: "El estudio de título" },
+      { id: '9.4', titleEn: "Abstracts, opinions and certificates", titleEs: "Abstracts, opiniones y certificados" },
+      { id: '9.5', titleEn: "Marketable title", titleEs: "El título comerciable" },
+      { id: '9.6', titleEn: "Title insurance", titleEs: "El seguro de título" },
+      { id: '9.7', titleEn: "What title insurance covers", titleEs: "Qué cubre el seguro de título" },
+      { id: '9.8', titleEn: "The UCC", titleEs: "El UCC" },
+    ],
+    questionSections: U9_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
