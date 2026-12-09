@@ -386,6 +386,9 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
               <div style={{
                 fontSize: '0.82rem', fontWeight: 700, margin: '4px 0',
                 lineHeight: 1.3, color: 'var(--text)',
+                // Title takes the free space, so the bar and the counts below it
+                // are pinned to the bottom of the card whatever the title length.
+                flex: 1, minHeight: '2.6em',
               }}>
                 {unitName(u)}
               </div>
@@ -395,7 +398,7 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
                   background: 'linear-gradient(90deg, var(--accent), var(--accent2))',
                 }}/>
               </div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text3)', marginTop: 4, lineHeight: 1.45 }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text3)', marginTop: 4, lineHeight: 1.45, minHeight: '2.9em' }}>
                 {u.answered > 0 ? (
                   <>
                     {seen}/{n} {t('answeredOf')}
