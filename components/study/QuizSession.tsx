@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import clsx from 'clsx'
 import ReportErrorButton from '@/components/study/ReportErrorButton'
+import LessonLinks from '@/components/lesson/LessonLinks'
 import { track } from '@/lib/analytics'
 import Ollie, { type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
 import { currentLevel, levelIndex } from '@/lib/levels'
@@ -680,6 +681,9 @@ export default function QuizSession({
                         </p>
                       )}
 
+                      {examAnswers[question.id] !== question.correct && (
+                        <LessonLinks questionId={question.id} lang={lang} />
+                      )}
                       <ReportErrorButton
                         questionId={question.id}
                         context={{ mode: 'exam-review', unitId, legacyId: question.legacyId, lang }}
@@ -925,6 +929,7 @@ export default function QuizSession({
                   {expText(q)}
                 </p>
               )}
+              {selected !== q.correct && <LessonLinks questionId={q.id} lang={lang} />}
               <ReportErrorButton
                 questionId={q.id}
                 context={{ mode, unitId, legacyId: q.legacyId, lang }}
