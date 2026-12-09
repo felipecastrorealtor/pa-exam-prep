@@ -13,6 +13,7 @@ import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 import { U13_QUESTION_SECTIONS } from './u13-question-sections'
 import { U14_QUESTION_SECTIONS } from './u14-question-sections'
 import { U15_QUESTION_SECTIONS } from './u15-question-sections'
+import { U16_QUESTION_SECTIONS } from './u16-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -247,6 +248,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '15.8', titleEn: 'How agency ends', titleEs: 'Cómo termina una agencia' },
     ],
     questionSections: U15_QUESTION_SECTIONS,
+  },
+  16: {
+    unitId: 16,
+    sections: [
+      { id: '16.1', titleEn: 'The laws and the protected classes', titleEs: 'Las leyes y las clases protegidas' },
+      { id: '16.2', titleEn: 'Illegal practices', titleEs: 'Prácticas ilegales' },
+      { id: '16.3', titleEn: 'Advertising, testing and the HUD poster', titleEs: 'Publicidad, pruebas y el póster de HUD' },
+      { id: '16.4', titleEn: 'Exemptions and housing for older persons', titleEs: 'Excepciones y vivienda para personas mayores' },
+      { id: '16.5', titleEn: 'Disability', titleEs: 'Discapacidad' },
+      { id: '16.6', titleEn: 'The Pennsylvania Human Relations Act', titleEs: 'La Ley de Relaciones Humanas de Pennsylvania' },
+      { id: '16.7', titleEn: 'Enforcement', titleEs: 'Cómo se hace cumplir' },
+      { id: '16.8', titleEn: "Fair lending, Megan's Law and the Code of Ethics", titleEs: 'Préstamos justos, la Ley de Megan y el Código de Ética' },
+    ],
+    questionSections: U16_QUESTION_SECTIONS,
   },
 }
 
