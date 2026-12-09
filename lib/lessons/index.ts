@@ -15,6 +15,7 @@ import { U14_QUESTION_SECTIONS } from './u14-question-sections'
 import { U15_QUESTION_SECTIONS } from './u15-question-sections'
 import { U16_QUESTION_SECTIONS } from './u16-question-sections'
 import { U17_QUESTION_SECTIONS } from './u17-question-sections'
+import { U18_QUESTION_SECTIONS } from './u18-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -277,6 +278,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '17.8', titleEn: 'Disclosures and marketing', titleEs: 'Divulgaciones y promoción' },
     ],
     questionSections: U17_QUESTION_SECTIONS,
+  },
+  18: {
+    unitId: 18,
+    sections: [
+      { id: '18.1', titleEn: 'Making the agreement', titleEs: 'Cómo se arma el contrato' },
+      { id: '18.2', titleEn: 'Contingencies and special clauses', titleEs: 'Contingencias y cláusulas especiales' },
+      { id: '18.3', titleEn: 'What a Pennsylvania agreement must state', titleEs: 'Lo que tiene que decir un contrato en Pennsylvania' },
+      { id: '18.4', titleEn: 'Between signing and settlement', titleEs: 'Entre la firma y el cierre' },
+      { id: '18.5', titleEn: 'Earnest money and escrow', titleEs: 'El depósito y el escrow' },
+      { id: '18.6', titleEn: 'Options', titleEs: 'Opciones de compra' },
+      { id: '18.7', titleEn: 'Installment contracts', titleEs: 'Contratos a plazos' },
+      { id: '18.8', titleEn: 'Disclosure and fraud', titleEs: 'Divulgación y fraude' },
+    ],
+    questionSections: U18_QUESTION_SECTIONS,
   },
 }
 
