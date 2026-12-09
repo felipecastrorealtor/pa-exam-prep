@@ -3,6 +3,7 @@ import { U2_QUESTION_SECTIONS } from './u02-question-sections'
 import { U3_QUESTION_SECTIONS } from './u03-question-sections'
 import { U4_QUESTION_SECTIONS } from './u04-question-sections'
 import { U5_QUESTION_SECTIONS } from './u05-question-sections'
+import { U6_QUESTION_SECTIONS } from './u06-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -98,6 +99,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '5.8', titleEn: 'Water rights',                       titleEs: 'Derechos de agua' },
     ],
     questionSections: U5_QUESTION_SECTIONS,
+  },
+  6: {
+    unitId: 6,
+    sections: [
+      { id: '6.1', titleEn: 'Ownership in severalty',             titleEs: 'Propiedad in severalty' },
+      { id: '6.2', titleEn: 'Tenancy in common',                  titleEs: 'Tenancy in common' },
+      { id: '6.3', titleEn: 'Joint tenancy',                      titleEs: 'Joint tenancy' },
+      { id: '6.4', titleEn: 'Tenancy by the entirety',            titleEs: 'Tenancy by the entirety' },
+      { id: '6.5', titleEn: 'Trusts',                             titleEs: 'Fideicomisos (trusts)' },
+      { id: '6.6', titleEn: 'Business ownership',                 titleEs: 'Propiedad por negocios' },
+      { id: '6.7', titleEn: 'Condominiums',                       titleEs: 'Condominios' },
+      { id: '6.8', titleEn: 'Co-ops, PUDs and time-shares',       titleEs: 'Cooperativas, PUD y time-shares' },
+    ],
+    questionSections: U6_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
