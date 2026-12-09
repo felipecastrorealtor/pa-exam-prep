@@ -1,5 +1,6 @@
 import { U1_QUESTION_SECTIONS } from './u01-question-sections'
 import { U2_QUESTION_SECTIONS } from './u02-question-sections'
+import { U3_QUESTION_SECTIONS } from './u03-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -53,6 +54,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '2.8', titleEn: 'Deed restrictions and CC&Rs',           titleEs: 'Deed restrictions y CC&Rs' },
     ],
     questionSections: U2_QUESTION_SECTIONS,
+  },
+  3: {
+    unitId: 3,
+    sections: [
+      { id: '3.1', titleEn: "The licensee's role",                titleEs: 'El papel del licenciado' },
+      { id: '3.2', titleEn: 'Lead-based paint',                   titleEs: 'Pintura con plomo' },
+      { id: '3.3', titleEn: 'Asbestos',                           titleEs: 'Asbestos (amianto)' },
+      { id: '3.4', titleEn: 'Radon',                              titleEs: 'Radón' },
+      { id: '3.5', titleEn: 'Other indoor hazards',               titleEs: 'Otros peligros dentro de la casa' },
+      { id: '3.6', titleEn: 'Water, wetlands and flood zones',    titleEs: 'Agua, humedales e inundaciones' },
+      { id: '3.7', titleEn: 'Underground storage tanks',          titleEs: 'Tanques subterráneos' },
+      { id: '3.8', titleEn: 'CERCLA, Superfund and brownfields',  titleEs: 'CERCLA, Superfund y brownfields' },
+    ],
+    questionSections: U3_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
