@@ -84,6 +84,22 @@ const components: Components = {
       </code>
     )
   },
+  img: ({ src, alt }) => {
+    if (!src || typeof src !== 'string') return null
+    return (
+      <a href={src} target="_blank" rel="noopener noreferrer" style={{ display: 'block', margin: '14px 0' }}>
+        <img
+          src={src}
+          alt={alt ?? ''}
+          loading="lazy"
+          style={{
+            display: 'block', width: '100%', height: 'auto', borderRadius: 12,
+            border: '1px solid var(--border)', background: '#fff',
+          }}
+        />
+      </a>
+    )
+  },
   // A mermaid block arrives as <pre><code>; drop the <pre> so the diagram
   // isn't wrapped in a monospace box.
   pre: ({ children }) => <>{children}</>,

@@ -9,6 +9,10 @@ import { LESSON_BUCKET } from '@/lib/lessons'
  *   u12/full_en.mp3    u12/full_es.mp3           whole chapter, Rosa + Leo
  *   u12/flash_en.mp3   u12/flash_es.mp3          2-minute lightning review
  *   u12/sections_en.json u12/sections_es.json    start second of each section
+ *   u12/img/<name>.webp                          illustrated diagrams
+ *
+ * A lesson points to a diagram as `![alt](lesson-image:12-6_en.webp)`. The
+ * reference is swapped for a signed URL here, so images stay private too.
  *
  * Only callers that already checked the student's session and access reach
  * this (the protected layout does both). Audio goes out as short-lived signed
@@ -53,6 +57,8 @@ export async function loadLesson(unitId: number, lang: 'en' | 'es'): Promise<Les
     signed(`${dir}/flash_${lang}.mp3`),
   ])
 
+  const withImages = markdown ? await signImages(markdown, dir, signed) : null
+
   let sections: { id: string; start: number }[] = []
   let duration: number | null = null
   if (sectionsRaw) {
@@ -69,8 +75,23 @@ export async function loadLesson(unitId: number, lang: 'en' | 'es'): Promise<Les
   }
 
   return {
-    markdown,
+    markdown: withImages,
     full: fullUrl ? { url: fullUrl, sections, duration } : null,
     flash: flashUrl ? { url: flashUrl, sections: [], duration: null } : null,
   }
+}
+
+const IMAGE_REF = /lesson-image:([A-Za-z0-9._-]+)/g
+
+async function signImages(
+  markdown: string,
+  dir: string,
+  signed: (path: string) => Promise<string | null>,
+): Promise<string> {
+  const names = Array.from(new Set(Array.from(markdown.matchAll(IMAGE_REF), (m) => m[1])))
+  if (names.length === 0) return markdown
+  const urls = await Promise.all(names.map((n) => signed(`${dir}/img/${n}`)))
+  const byName = new Map(names.map((n, i) => [n, urls[i]]))
+  // An image that can't be signed becomes an empty src; the renderer skips it.
+  return markdown.replace(IMAGE_REF, (_, n: string) => byName.get(n) ?? '')
 }

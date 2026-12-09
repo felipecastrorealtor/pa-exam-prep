@@ -1,4 +1,5 @@
 import { U1_QUESTION_SECTIONS } from './u01-question-sections'
+import { U2_QUESTION_SECTIONS } from './u02-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -38,6 +39,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '1.8', titleEn: 'Coal country: mine subsidence',     titleEs: 'Zona de carbón: hundimiento por minas' },
     ],
     questionSections: U1_QUESTION_SECTIONS,
+  },
+  2: {
+    unitId: 2,
+    sections: [
+      { id: '2.1', titleEn: 'Who controls land use',                 titleEs: 'Quién controla el uso del suelo' },
+      { id: '2.2', titleEn: 'Zoning and its tools',                  titleEs: 'La zonificación y sus herramientas' },
+      { id: '2.3', titleEn: 'Nonconforming use, variance, conditional use', titleEs: 'Uso no conforme, variance, uso condicional' },
+      { id: '2.4', titleEn: 'Building codes and permits',            titleEs: 'Códigos de construcción y permisos' },
+      { id: '2.5', titleEn: 'Eminent domain and escheat',            titleEs: 'Eminent domain y escheat' },
+      { id: '2.6', titleEn: 'Subdivision and development',           titleEs: 'Subdivisión y desarrollo' },
+      { id: '2.7', titleEn: 'Interstate Land Sales Act',             titleEs: 'Ley de venta interestatal de terrenos' },
+      { id: '2.8', titleEn: 'Deed restrictions and CC&Rs',           titleEs: 'Deed restrictions y CC&Rs' },
+    ],
+    questionSections: U2_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
