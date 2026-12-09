@@ -19,6 +19,7 @@ import { U18_QUESTION_SECTIONS } from './u18-question-sections'
 import { U19_QUESTION_SECTIONS } from './u19-question-sections'
 import { U20_QUESTION_SECTIONS } from './u20-question-sections'
 import { U21_QUESTION_SECTIONS } from './u21-question-sections'
+import { U22_QUESTION_SECTIONS } from './u22-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -337,6 +338,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '21.8', titleEn: "Cash to close and seller's net", titleEs: 'Efectivo para cerrar y ganancia neta del vendedor' },
     ],
     questionSections: U21_QUESTION_SECTIONS,
+  },
+  22: {
+    unitId: 22,
+    sections: [
+      { id: '22.1', titleEn: 'Leasehold estates', titleEs: 'Tipos de tenencia' },
+      { id: '22.2', titleEn: 'Types of leases', titleEs: 'Tipos de arrendamiento' },
+      { id: '22.3', titleEn: 'Rights and duties', titleEs: 'Derechos y deberes' },
+      { id: '22.4', titleEn: 'Security deposits in Pennsylvania', titleEs: 'Depósitos de seguridad en Pennsylvania' },
+      { id: '22.5', titleEn: 'Notice to quit and eviction in Pennsylvania', titleEs: 'Aviso de desalojo y desalojo en Pennsylvania' },
+      { id: '22.6', titleEn: 'The property manager', titleEs: 'El administrador de propiedades' },
+      { id: '22.7', titleEn: 'Maintenance and risk management', titleEs: 'Mantenimiento y manejo de riesgos' },
+      { id: '22.8', titleEn: 'Fair housing and the ADA in rentals', titleEs: 'Vivienda justa y la ADA en las rentas' },
+    ],
+    questionSections: U22_QUESTION_SECTIONS,
   },
 }
 
