@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
     let trialUsed = Boolean(p?.trial_used_at)
 
     if (!trialUsed && p?.subscription_status &&
-        ['trialing', 'active', 'past_due', 'canceled'].includes(p.subscription_status)) {
+        ['trialing', 'expired', 'active', 'past_due', 'canceled'].includes(p.subscription_status)) {
       trialUsed = true
     }
     if (!trialUsed && p?.stripe_customer_id) {
@@ -129,7 +129,7 @@ export async function GET() {
 
     let trialUsed = Boolean(p?.trial_used_at)
     if (!trialUsed && p?.subscription_status &&
-        ['trialing', 'active', 'past_due', 'canceled'].includes(p.subscription_status)) {
+        ['trialing', 'expired', 'active', 'past_due', 'canceled'].includes(p.subscription_status)) {
       trialUsed = true
     }
     if (!trialUsed && p?.stripe_customer_id) {
