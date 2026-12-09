@@ -11,6 +11,7 @@ import { U10_QUESTION_SECTIONS } from './u10-question-sections'
 import { U11_QUESTION_SECTIONS } from './u11-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 import { U13_QUESTION_SECTIONS } from './u13-question-sections'
+import { U14_QUESTION_SECTIONS } from './u14-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -217,6 +218,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '13.8', titleEn: "Insurance", titleEs: "Los seguros" },
     ],
     questionSections: U13_QUESTION_SECTIONS,
+  },
+  14: {
+    unitId: 14,
+    sections: [
+      { id: '14.1', titleEn: 'How a brokerage is organized', titleEs: 'Cómo se organiza una correduría' },
+      { id: '14.2', titleEn: 'Earning a commission', titleEs: 'Ganarse la comisión' },
+      { id: '14.3', titleEn: 'Commission math', titleEs: 'Cálculo de comisiones' },
+      { id: '14.4', titleEn: 'Antitrust', titleEs: 'Antimonopolio' },
+      { id: '14.5', titleEn: 'The MLS after the 2024 settlement', titleEs: 'El MLS desde el acuerdo de 2024' },
+      { id: '14.6', titleEn: 'Offers, money and ethics', titleEs: 'Ofertas, dinero y ética' },
+      { id: '14.7', titleEn: 'Advertising', titleEs: 'Publicidad' },
+      { id: '14.8', titleEn: 'Calls and emails', titleEs: 'Llamadas y correos' },
+    ],
+    questionSections: U14_QUESTION_SECTIONS,
   },
 }
 
