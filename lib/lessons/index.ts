@@ -2,6 +2,7 @@ import { U1_QUESTION_SECTIONS } from './u01-question-sections'
 import { U2_QUESTION_SECTIONS } from './u02-question-sections'
 import { U3_QUESTION_SECTIONS } from './u03-question-sections'
 import { U4_QUESTION_SECTIONS } from './u04-question-sections'
+import { U5_QUESTION_SECTIONS } from './u05-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -83,6 +84,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '4.8', titleEn: 'Land math',                          titleEs: 'Cuentas de terrenos' },
     ],
     questionSections: U4_QUESTION_SECTIONS,
+  },
+  5: {
+    unitId: 5,
+    sections: [
+      { id: '5.1', titleEn: 'Government powers',                  titleEs: 'Los poderes del gobierno' },
+      { id: '5.2', titleEn: 'Fee simple estates',                 titleEs: 'Los fee simple' },
+      { id: '5.3', titleEn: 'Life estates',                       titleEs: 'Los life estates' },
+      { id: '5.4', titleEn: 'Leasehold estates',                  titleEs: 'Los arrendamientos' },
+      { id: '5.5', titleEn: 'Encumbrances',                       titleEs: 'Los gravámenes' },
+      { id: '5.6', titleEn: 'Easements: the types',               titleEs: 'Servidumbres: los tipos' },
+      { id: '5.7', titleEn: 'Creating and ending easements',      titleEs: 'Crear y terminar servidumbres' },
+      { id: '5.8', titleEn: 'Water rights',                       titleEs: 'Derechos de agua' },
+    ],
+    questionSections: U5_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
