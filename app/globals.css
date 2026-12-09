@@ -282,7 +282,6 @@ html, body {
   .unit-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 1fr; /* every card the same height, so every bar sits at the same spot */
     gap: 8px;
     margin-bottom: 8px;
   }

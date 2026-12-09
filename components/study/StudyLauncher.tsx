@@ -386,30 +386,35 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
               <div style={{
                 fontSize: '0.82rem', fontWeight: 700, margin: '4px 0',
                 lineHeight: 1.3, color: 'var(--text)',
-                // Title takes the free space, so the bar and the counts below it
-                // are pinned to the bottom of the card whatever the title length.
-                flex: 1, minHeight: '2.6em',
+                // Every title box is at least three lines tall (the longest English
+                // title on a phone), so the bar lands at the same height in every
+                // card without relying on the browser stretching the card.
+                flex: 1, minHeight: '3.9em',
               }}>
                 {unitName(u)}
               </div>
-              <div className="prog-bar" style={{ marginTop: 6 }}>
+              <div className="prog-bar" style={{ marginTop: 'auto' }}>
                 <div className="prog-fill" style={{
                   width: `${cov}%`,
                   background: 'linear-gradient(90deg, var(--accent), var(--accent2))',
                 }}/>
               </div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text3)', marginTop: 4, lineHeight: 1.45, minHeight: '2.9em' }}>
+              {/* Footer is always exactly one line, so the bar sits at the same
+                  distance from the bottom of every card. */}
+              <div style={{
+                fontSize: '0.7rem', color: 'var(--text3)', marginTop: 4, lineHeight: 1.45,
+                display: 'flex', justifyContent: 'space-between', gap: 6, whiteSpace: 'nowrap',
+              }}>
                 {u.answered > 0 ? (
                   <>
-                    {seen}/{n} {t('answeredOf')}
-                    <br />
-                    <span style={{
+                    <span>{seen}/{n} {t('answeredOf')}</span>
+                    <span title={t('accuracy')} style={{
                       fontWeight: 700,
                       color: pct >= 80 ? 'var(--success)' : pct >= 50 ? 'var(--warning)' : 'var(--danger)',
-                    }}>{pct}%</span> {t('accuracy')}
+                    }}>{pct}%</span>
                   </>
                 ) : (
-                  `${n} ${focusActive ? t('essentials') : t('questions')}`
+                  <span>{n} {focusActive ? t('essentials') : t('questions')}</span>
                 )}
               </div>
             </a>
