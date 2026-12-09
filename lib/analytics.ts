@@ -42,6 +42,11 @@ export interface EventMap {
   flashcard_session_completed: { deck: string; cards_reviewed: number; duration_seconds: number | null }
   achievement_unlocked:    { achievement_id: string }
   question_reported:       { question_id: string | null; report_reason: string }
+
+  /* Lessons (beta): read + listen. */
+  lesson_opened:           { unit_id: number; tab: 'read' | 'listen'; language: Lang }
+  lesson_audio_played:     { unit_id: number; track: 'full' | 'flash'; language: Lang }
+  lesson_link_clicked:     { unit_id: number; section_id: string; target: 'read' | 'listen' }
 }
 
 export type EventName = keyof EventMap
