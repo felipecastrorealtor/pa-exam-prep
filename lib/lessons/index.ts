@@ -8,6 +8,7 @@ import { U7_QUESTION_SECTIONS } from './u07-question-sections'
 import { U8_QUESTION_SECTIONS } from './u08-question-sections'
 import { U9_QUESTION_SECTIONS } from './u09-question-sections'
 import { U10_QUESTION_SECTIONS } from './u10-question-sections'
+import { U11_QUESTION_SECTIONS } from './u11-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -173,6 +174,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '10.8', titleEn: "Breach and remedies", titleEs: "Incumplimiento y remedios" },
     ],
     questionSections: U10_QUESTION_SECTIONS,
+  },
+  11: {
+    unitId: 11,
+    sections: [
+      { id: '11.1', titleEn: "The note and the mortgage", titleEs: "El pagaré y la hipoteca" },
+      { id: '11.2', titleEn: "Who lends", titleEs: "Quién presta" },
+      { id: '11.3', titleEn: "Interest, points and fees", titleEs: "Interés, puntos y cargos" },
+      { id: '11.4', titleEn: "How loans are repaid", titleEs: "Cómo se pagan los préstamos" },
+      { id: '11.5', titleEn: "Loan programs and borrower protections", titleEs: "Programas de préstamo y protecciones del deudor" },
+      { id: '11.6', titleEn: "Mortgage clauses and the borrower's duties", titleEs: "Cláusulas de la hipoteca y obligaciones del deudor" },
+      { id: '11.7', titleEn: "Foreclosure", titleEs: "La ejecución hipotecaria" },
+      { id: '11.8', titleEn: "Alternatives and after the sale", titleEs: "Alternativas y después de la venta" },
+    ],
+    questionSections: U11_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
