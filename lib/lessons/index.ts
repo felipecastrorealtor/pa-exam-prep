@@ -15,6 +15,9 @@ import { U14_QUESTION_SECTIONS } from './u14-question-sections'
 import { U15_QUESTION_SECTIONS } from './u15-question-sections'
 import { U16_QUESTION_SECTIONS } from './u16-question-sections'
 import { U17_QUESTION_SECTIONS } from './u17-question-sections'
+import { U18_QUESTION_SECTIONS } from './u18-question-sections'
+import { U19_QUESTION_SECTIONS } from './u19-question-sections'
+import { U20_QUESTION_SECTIONS } from './u20-question-sections'
 
 /**
  * Lessons (read + listen) per unit. Beta: units are added one at a time.
@@ -277,6 +280,48 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '17.8', titleEn: 'Disclosures and marketing', titleEs: 'Divulgaciones y promoción' },
     ],
     questionSections: U17_QUESTION_SECTIONS,
+  },
+  18: {
+    unitId: 18,
+    sections: [
+      { id: '18.1', titleEn: 'Making the agreement', titleEs: 'Cómo se arma el contrato' },
+      { id: '18.2', titleEn: 'Contingencies and special clauses', titleEs: 'Contingencias y cláusulas especiales' },
+      { id: '18.3', titleEn: 'What a Pennsylvania agreement must state', titleEs: 'Lo que tiene que decir un contrato en Pennsylvania' },
+      { id: '18.4', titleEn: 'Between signing and settlement', titleEs: 'Entre la firma y el cierre' },
+      { id: '18.5', titleEn: 'Earnest money and escrow', titleEs: 'El depósito y el escrow' },
+      { id: '18.6', titleEn: 'Options', titleEs: 'Opciones de compra' },
+      { id: '18.7', titleEn: 'Installment contracts', titleEs: 'Contratos a plazos' },
+      { id: '18.8', titleEn: 'Disclosure and fraud', titleEs: 'Divulgación y fraude' },
+    ],
+    questionSections: U18_QUESTION_SECTIONS,
+  },
+  19: {
+    unitId: 19,
+    sections: [
+      { id: '19.1', titleEn: 'Qualifying the buyer', titleEs: 'Cómo se califica al comprador' },
+      { id: '19.2', titleEn: 'Conventional loans', titleEs: 'Préstamos convencionales' },
+      { id: '19.3', titleEn: 'Government loans', titleEs: 'Préstamos del gobierno' },
+      { id: '19.4', titleEn: 'Payment plans', titleEs: 'Planes de pago' },
+      { id: '19.5', titleEn: 'Special mortgages', titleEs: 'Hipotecas especiales' },
+      { id: '19.6', titleEn: 'TRID and Regulation Z', titleEs: 'TRID y la Regulación Z' },
+      { id: '19.7', titleEn: 'Fair lending laws', titleEs: 'Leyes de préstamos justos' },
+      { id: '19.8', titleEn: 'Short sales and mortgage fraud', titleEs: 'Ventas en corto y fraude hipotecario' },
+    ],
+    questionSections: U19_QUESTION_SECTIONS,
+  },
+  20: {
+    unitId: 20,
+    sections: [
+      { id: '20.1', titleEn: 'What value means', titleEs: 'Qué quiere decir valor' },
+      { id: '20.2', titleEn: 'Principles of value', titleEs: 'Principios del valor' },
+      { id: '20.3', titleEn: 'The appraisal process', titleEs: 'El proceso de tasación' },
+      { id: '20.4', titleEn: 'Sales comparison approach', titleEs: 'Método de comparación de ventas' },
+      { id: '20.5', titleEn: 'Cost approach', titleEs: 'Método del costo' },
+      { id: '20.6', titleEn: 'Depreciation', titleEs: 'Depreciación' },
+      { id: '20.7', titleEn: 'Income approach', titleEs: 'Método de ingresos' },
+      { id: '20.8', titleEn: 'Who may value property in Pennsylvania', titleEs: 'Quién puede valorar propiedades en Pennsylvania' },
+    ],
+    questionSections: U20_QUESTION_SECTIONS,
   },
 }
 
