@@ -5,6 +5,7 @@ import { U4_QUESTION_SECTIONS } from './u04-question-sections'
 import { U5_QUESTION_SECTIONS } from './u05-question-sections'
 import { U6_QUESTION_SECTIONS } from './u06-question-sections'
 import { U7_QUESTION_SECTIONS } from './u07-question-sections'
+import { U8_QUESTION_SECTIONS } from './u08-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -128,6 +129,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '7.8', titleEn: "Other Pennsylvania taxes and liens", titleEs: "Otros impuestos y liens de Pensilvania" },
     ],
     questionSections: U7_QUESTION_SECTIONS,
+  },
+  8: {
+    unitId: 8,
+    sections: [
+      { id: '8.1', titleEn: "Who signs, who receives", titleEs: "Quién firma y quién recibe" },
+      { id: '8.2', titleEn: "The parts of a deed", titleEs: "Las partes de una escritura" },
+      { id: '8.3', titleEn: "The general warranty deed", titleEs: "La escritura de garantía general" },
+      { id: '8.4', titleEn: "The other deeds", titleEs: "Las otras escrituras" },
+      { id: '8.5', titleEn: "Transfer tax", titleEs: "El impuesto de transferencia" },
+      { id: '8.6', titleEn: "Involuntary alienation", titleEs: "La transferencia involuntaria" },
+      { id: '8.7', titleEn: "Adverse possession", titleEs: "La adverse possession" },
+      { id: '8.8', titleEn: "Transfer at death", titleEs: "La transferencia al morir" },
+    ],
+    questionSections: U8_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
