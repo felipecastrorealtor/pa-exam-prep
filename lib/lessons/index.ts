@@ -4,6 +4,7 @@ import { U3_QUESTION_SECTIONS } from './u03-question-sections'
 import { U4_QUESTION_SECTIONS } from './u04-question-sections'
 import { U5_QUESTION_SECTIONS } from './u05-question-sections'
 import { U6_QUESTION_SECTIONS } from './u06-question-sections'
+import { U7_QUESTION_SECTIONS } from './u07-question-sections'
 import { U12_QUESTION_SECTIONS } from './u12-question-sections'
 
 /**
@@ -113,6 +114,20 @@ export const LESSONS: Record<number, LessonUnit> = {
       { id: '6.8', titleEn: 'Co-ops, PUDs and time-shares',       titleEs: 'Cooperativas, PUD y time-shares' },
     ],
     questionSections: U6_QUESTION_SECTIONS,
+  },
+  7: {
+    unitId: 7,
+    sections: [
+      { id: '7.1', titleEn: "Liens: the classifications", titleEs: "Los liens: cómo se clasifican" },
+      { id: '7.2', titleEn: "How property taxes are set", titleEs: "Cómo se fijan los impuestos a la propiedad" },
+      { id: '7.3', titleEn: "Property tax math", titleEs: "Las cuentas del impuesto a la propiedad" },
+      { id: '7.4', titleEn: "Tax sales, redemption and special assessments", titleEs: "Ventas por impuestos, redención y special assessments" },
+      { id: '7.5', titleEn: "Lien priority", titleEs: "La prioridad de los liens" },
+      { id: '7.6', titleEn: "Mechanics' liens in Pennsylvania", titleEs: "Los mechanics' liens en Pensilvania" },
+      { id: '7.7', titleEn: "Judgments and lawsuits", titleEs: "Sentencias y demandas" },
+      { id: '7.8', titleEn: "Other Pennsylvania taxes and liens", titleEs: "Otros impuestos y liens de Pensilvania" },
+    ],
+    questionSections: U7_QUESTION_SECTIONS,
   },
   12: {
     unitId: 12,
