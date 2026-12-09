@@ -16,6 +16,7 @@ export type SubscriptionStatus =
   | 'canceled'
   | 'incomplete'
   | 'paused'
+  | 'expired'
 export type AccessCodeType = 'free_30d' | 'promo_15'
 export type Lang = 'en' | 'es'
 

@@ -86,6 +86,7 @@ export default async function SettingsPage() {
               {subStatus === 'active'      ? (isEs ? 'Activo' : 'Active')        :
                subStatus === 'trialing'    ? (isEs ? 'Prueba' : 'Trial')          :
                subStatus === 'free_access' ? (isEs ? 'Acceso libre' : 'Free access') :
+               subStatus === 'expired'     ? (isEs ? 'Prueba vencida' : 'Trial ended') :
                (isEs ? 'Cancelado' : 'Canceled')}
             </span>
             {subExpires && (
