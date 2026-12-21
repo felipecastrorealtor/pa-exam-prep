@@ -42,6 +42,9 @@ export interface EventMap {
   flashcard_session_completed: { deck: string; cards_reviewed: number; duration_seconds: number | null }
   achievement_unlocked:    { achievement_id: string }
   question_reported:       { question_id: string | null; report_reason: string }
+  /* Read-aloud on a question. `source` separates the device's own voice from
+     recorded audio, so the two can be compared once recorded audio exists. */
+  question_audio_played:   { question_id: string; unit_id: number | null; part: 'question' | 'answer'; session_mode: SessionMode; language: Lang; source: 'device' | 'recorded' }
 
   /* Lessons (beta): read + listen. */
   lesson_opened:           { unit_id: number; tab: 'read' | 'listen'; language: Lang }
