@@ -363,7 +363,10 @@ export default function LandingContent() {
   const year = new Date().getFullYear()
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0d14', color: '#f1f5f9' }}>
+    // The landing page has its own fixed dark design. Pinning the theme here
+    // keeps the shared pieces it borrows from the app (Ollie, the screen tour)
+    // on their dark tokens even for a visitor who chose light inside the app.
+    <div data-theme="dark" style={{ minHeight: '100vh', background: '#0a0d14', color: '#f1f5f9' }}>
       <style>{`
         @keyframes lpulse { 0%,100%{opacity:1} 50%{opacity:.4} }
         .lnav-link:hover { color:#f1f5f9!important }

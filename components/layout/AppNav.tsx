@@ -7,6 +7,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import Icon from '@/components/ui/Icon'
 import { resetAnalytics } from '@/lib/analytics'
+import ThemeQuickToggle from '@/components/theme/ThemeQuickToggle'
 
 interface AppNavProps {
   userEmail:          string
@@ -282,6 +283,7 @@ export default function AppNav({
                     <Icon name="card" size={15} interactive style={{ verticalAlign: '-3px', marginRight: 8 }} />
                     {isEs ? 'Suscripción' : 'Subscription'}
                   </Link>
+                  <ThemeQuickToggle variant="menu" lang={isEs ? 'es' : 'en'} />
                   <button
                     onClick={handleSignOut}
                     style={{
@@ -308,7 +310,7 @@ export default function AppNav({
           position: 'fixed',
           bottom: 0, left: 0, right: 0,
           height: 'var(--nav-h)',
-          background: 'rgba(26,29,39,0.92)',
+          background: 'var(--nav-bg)',
           backdropFilter: 'blur(24px)',
           WebkitBackdropFilter: 'blur(24px)',
           borderTop: '1px solid var(--border)',

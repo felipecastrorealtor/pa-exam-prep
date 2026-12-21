@@ -61,7 +61,7 @@ export default function ReportErrorButton({ questionId, context, lang, className
         onClick={() => setOpen(true)}
         className={
           className ??
-          'text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 underline underline-offset-2'
+          'text-xs text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 underline underline-offset-2'
         }
       >
         {isEs ? 'Reportar un error' : 'Report a problem'}
@@ -83,7 +83,7 @@ export default function ReportErrorButton({ questionId, context, lang, className
             </span>
             <button
               onClick={() => { setOpen(false); setError(null) }}
-              className="text-xs text-gray-400 hover:text-gray-600"
+              className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-600"
             >
               {isEs ? 'Cancelar' : 'Cancel'}
             </button>
@@ -113,7 +113,7 @@ export default function ReportErrorButton({ questionId, context, lang, className
           {error && <p className="text-xs text-red-500">{error}</p>}
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] text-gray-400 leading-tight">
+            <span className="text-[10px] text-gray-500 dark:text-gray-400 leading-tight">
               {isEs
                 ? 'Enviamos automáticamente la pregunta y el idioma. Nada más.'
                 : 'We attach the question and language automatically. Nothing else.'}

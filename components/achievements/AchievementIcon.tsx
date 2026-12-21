@@ -427,7 +427,7 @@ export default function AchievementIcon({
         display: 'block',
         filter: unlocked
           ? (active ? `drop-shadow(0 0 8px ${colors.glow})` : `drop-shadow(0 2px 6px ${colors.glow})`)
-          : 'grayscale(1) brightness(0.35)',
+          : 'var(--ach-locked-filter)',
         transform: active ? 'scale(1.08)' : 'scale(1)',
         transition: 'filter 0.25s ease, transform 0.2s ease',
       }}
@@ -435,8 +435,11 @@ export default function AchievementIcon({
       <defs>
         {/* Badge gradient */}
         <linearGradient id={`bg-${idSuffix}`} x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%"   stopColor={unlocked ? mix(colors.primary,   '#12141f', 0.30) : '#1e2030'} stopOpacity="1"/>
-          <stop offset="100%" stopColor={unlocked ? mix(colors.secondary, '#0b0d15', 0.16) : '#151724'} stopOpacity="1"/>
+          {/* Locked colours come from the theme tokens (globals.css): a near-black
+              slab on the dark theme, a pale one on the light theme. Set through
+              `style` because var() is CSS, not a plain SVG attribute value. */}
+          <stop offset="0%"   style={{ stopColor: unlocked ? mix(colors.primary,   '#12141f', 0.30) : 'var(--ach-locked-from)' }} stopOpacity="1"/>
+          <stop offset="100%" style={{ stopColor: unlocked ? mix(colors.secondary, '#0b0d15', 0.16) : 'var(--ach-locked-to)' }} stopOpacity="1"/>
         </linearGradient>
 
         {/* Shine overlay */}
@@ -447,8 +450,8 @@ export default function AchievementIcon({
 
         {/* Border gradient */}
         <linearGradient id={`border-${idSuffix}`} x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%"   stopColor={unlocked ? colors.primary   : '#2e3350'}/>
-          <stop offset="100%" stopColor={unlocked ? colors.secondary : '#1e2240'}/>
+          <stop offset="0%"   style={{ stopColor: unlocked ? colors.primary   : 'var(--ach-locked-border-from)' }}/>
+          <stop offset="100%" style={{ stopColor: unlocked ? colors.secondary : 'var(--ach-locked-border-to)' }}/>
         </linearGradient>
 
         {/* Rarity ring for epic/legendary */}
@@ -494,10 +497,10 @@ export default function AchievementIcon({
         : (
           /* Lock icon for locked state */
           <g opacity="0.5">
-            <rect x="15" y="20" width="10" height="8" rx="1.5" fill="var(--text3, #5c6380)" stroke="none"/>
+            <rect x="15" y="20" width="10" height="8" rx="1.5" fill="var(--ach-locked-glyph)" stroke="none"/>
             <path d="M16.5 20 L16.5 17.5 Q16.5 14 20 14 Q23.5 14 23.5 17.5 L23.5 20"
-              fill="none" stroke="var(--text3, #5c6380)" strokeWidth="2" strokeLinecap="round"/>
-            <circle cx="20" cy="24" r="1.5" fill="var(--bg, #0f1117)"/>
+              fill="none" stroke="var(--ach-locked-glyph)" strokeWidth="2" strokeLinecap="round"/>
+            <circle cx="20" cy="24" r="1.5" fill="var(--ach-locked-to)"/>
           </g>
         )
       }
@@ -520,7 +523,7 @@ export default function AchievementIcon({
    ────────────────────────────────────────────── */
 export const ACHIEVEMENT_KEYFRAMES = `
 @keyframes achUnlock {
-  0%   { filter: grayscale(1) brightness(0.35); transform: scale(0.9); }
+  0%   { filter: var(--ach-locked-filter); transform: scale(0.9); }
   30%  { filter: grayscale(0.5) brightness(0.7); transform: scale(1.05); }
   60%  { filter: grayscale(0) brightness(1.5); transform: scale(1.12); }
   80%  { filter: grayscale(0) brightness(1.1); transform: scale(0.98); }

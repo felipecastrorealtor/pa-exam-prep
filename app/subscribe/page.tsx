@@ -8,6 +8,7 @@ import Icon from '@/components/ui/Icon'
 import { track } from '@/lib/analytics'
 import { TRIAL_DAYS, PRICE_USD } from '@/lib/plan'
 import Ollie from '@/components/ui/Ollie'
+import ThemeQuickToggle from '@/components/theme/ThemeQuickToggle'
 
 interface SubInfo {
   isSubscribed: boolean
@@ -292,14 +293,14 @@ export default function SubscribePage() {
   const codePanel = (
     <div className="card space-y-5">
       <div>
-        <h2 className="font-semibold text-slate-100">Enter your access code</h2>
-        <p className="text-slate-500 text-sm mt-1">
+        <h2 className="font-semibold text-[color:var(--text)] dark:text-slate-100">Enter your access code</h2>
+        <p className="text-[color:var(--text3)] dark:text-slate-500 text-sm mt-1">
           Enter the code exactly as you received it.
         </p>
       </div>
 
       <div>
-        <label className="block text-sm text-slate-400 mb-1.5">Access code</label>
+        <label className="block text-sm text-[color:var(--text2)] dark:text-slate-400 mb-1.5">Access code</label>
         <input
           type="text"
           value={accessCode}
@@ -325,20 +326,21 @@ export default function SubscribePage() {
   )
 
   const errorBox = error ? (
-    <p className="text-red-400 text-sm bg-red-950/50 border border-red-800 rounded-lg px-3 py-2">
+    <p className="text-[color:var(--danger)] dark:text-red-400 text-sm bg-red-500/10 dark:bg-red-950/50 border border-red-500/40 dark:border-red-800 rounded-lg px-3 py-2">
       {error}
     </p>
   ) : null
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-16 bg-slate-950">
+    <div className="min-h-screen flex items-center justify-center px-4 py-16 bg-[var(--bg)] dark:bg-slate-950">
+      <ThemeQuickToggle style={{ position: 'fixed', top: 14, right: 14, zIndex: 2 }} />
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <div className="flex justify-center mb-3">
             <Image src="/logo.png" alt="" width={56} height={56} priority />
           </div>
-          <h1 className="text-2xl font-bold text-slate-100">Real Estate PA Exam</h1>
-          <p className="text-slate-500 mt-2 text-sm">
+          <h1 className="text-2xl font-bold text-[color:var(--text)] dark:text-slate-100">Real Estate PA Exam</h1>
+          <p className="text-[color:var(--text3)] dark:text-slate-500 mt-2 text-sm">
             Master all 22 units with 1,320 practice questions, flashcards, and AI explanations.
           </p>
         </div>
@@ -350,10 +352,10 @@ export default function SubscribePage() {
               <div className="flex items-center gap-3">
                 <Ollie pose="protection" size={72} glow="success" style={{ margin: '-6px -4px -6px -8px' }} />
                 <div>
-                  <h2 className="font-semibold text-slate-100 leading-tight">
+                  <h2 className="font-semibold text-[color:var(--text)] dark:text-slate-100 leading-tight">
                     You&apos;re already subscribed
                   </h2>
-                  <p className="text-sm text-slate-500 mt-0.5">
+                  <p className="text-sm text-[color:var(--text3)] dark:text-slate-500 mt-0.5">
                     {STATUS_LABEL[sub.status ?? ''] ?? 'Your account has full access'}
                     {sub.expiresAt ? (
                       <> · until {new Date(sub.expiresAt).toLocaleDateString()}</>
@@ -362,7 +364,7 @@ export default function SubscribePage() {
                 </div>
               </div>
 
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-[color:var(--text2)] dark:text-slate-400 leading-relaxed">
                 All 1,320 questions, flashcards, the glossary and the AI consultant are
                 unlocked on this account. There is nothing more to buy.
               </p>
@@ -377,12 +379,12 @@ export default function SubscribePage() {
                 <button
                   onClick={openBillingPortal}
                   disabled={portalBusy}
-                  className="w-full text-center text-sm text-slate-400 hover:text-slate-200 border border-slate-700 hover:border-slate-500 rounded-xl px-4 py-3 transition-colors disabled:opacity-50"
+                  className="w-full text-center text-sm text-[color:var(--text2)] dark:text-slate-400 hover:text-[color:var(--text)] dark:hover:text-slate-200 border border-[color:var(--border)] dark:border-slate-700 hover:border-[color:var(--border2)] dark:hover:border-slate-500 rounded-xl px-4 py-3 transition-colors disabled:opacity-50"
                 >
                   {portalBusy ? 'Opening billing…' : 'Manage or cancel my subscription'}
                 </button>
               ) : (
-                <p className="text-xs text-slate-500 text-center leading-relaxed">
+                <p className="text-xs text-[color:var(--text3)] dark:text-slate-500 text-center leading-relaxed">
                   This access came from a code, so there is no billing to cancel.
                 </p>
               )}
@@ -398,8 +400,8 @@ export default function SubscribePage() {
                 error after the fact. */}
             {authed === false ? (
               <div className="card space-y-3">
-                <h2 className="font-semibold text-slate-100">First, your account</h2>
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <h2 className="font-semibold text-[color:var(--text)] dark:text-slate-100">First, your account</h2>
+                <p className="text-sm text-[color:var(--text2)] dark:text-slate-400 leading-relaxed">
                   Subscribing and redeeming an access code both need you signed in.
                   It takes a moment, and we will bring you straight back to this page.
                 </p>
@@ -409,7 +411,7 @@ export default function SubscribePage() {
                   </button>
                   <button
                     onClick={() => goToLogin('register')}
-                    className="flex-1 text-sm text-slate-300 hover:text-slate-100 border border-slate-700 hover:border-slate-500 rounded-xl px-4 py-3 transition-colors"
+                    className="flex-1 text-sm text-[color:var(--text2)] dark:text-slate-300 hover:text-[color:var(--text)] dark:hover:text-slate-100 border border-[color:var(--border)] dark:border-slate-700 hover:border-[color:var(--border2)] dark:hover:border-slate-500 rounded-xl px-4 py-3 transition-colors"
                   >
                     Create account
                   </button>
@@ -418,7 +420,7 @@ export default function SubscribePage() {
             ) : null}
 
             {/* Tab switcher */}
-            <div className="flex bg-slate-900 rounded-xl p-1 border border-slate-800">
+            <div className="flex bg-[var(--surface2)] dark:bg-slate-900 rounded-xl p-1 border border-[color:var(--border)] dark:border-slate-800">
               {[
                 { id: 'sub',  label: 'Subscribe ($20/mo)' },
                 { id: 'code', label: 'Access Code' },
@@ -429,7 +431,7 @@ export default function SubscribePage() {
                   className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${
                     tab === t.id
                       ? 'bg-amber-500 text-slate-950'
-                      : 'text-slate-400 hover:text-slate-200'
+                      : 'text-[color:var(--text2)] dark:text-slate-400 hover:text-[color:var(--text)] dark:hover:text-slate-200'
                   }`}
                 >
                   {t.label}
@@ -442,14 +444,14 @@ export default function SubscribePage() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <div className="flex-1">
-                      <h2 className="font-semibold text-slate-100">Monthly Subscription</h2>
-                      <div className="text-3xl font-bold text-amber-400">
-                        $20 <span className="text-lg font-normal text-slate-500">/ month</span>
+                      <h2 className="font-semibold text-[color:var(--text)] dark:text-slate-100">Monthly Subscription</h2>
+                      <div className="text-3xl font-bold text-[color:var(--warning)] dark:text-amber-400">
+                        $20 <span className="text-lg font-normal text-[color:var(--text3)] dark:text-slate-500">/ month</span>
                       </div>
                     </div>
                     <Ollie pose="premium" size={92} glow="gold" style={{ margin: '-10px -6px -10px 0' }} />
                   </div>
-                  <ul className="text-sm text-slate-400 space-y-2 pt-1">
+                  <ul className="text-sm text-[color:var(--text2)] dark:text-slate-400 space-y-2 pt-1">
                     {([
                       trialUsed !== true ? `${TRIAL_DAYS}-day free trial — no charge today` : null,
                       '1,320 practice questions — 60 in each of 22 units',
@@ -468,7 +470,7 @@ export default function SubscribePage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm text-slate-400 mb-1.5">Promo code</label>
+                  <label className="block text-sm text-[color:var(--text2)] dark:text-slate-400 mb-1.5">Promo code</label>
                   <input
                     type="text"
                     value={promoCode}
@@ -486,7 +488,7 @@ export default function SubscribePage() {
 
                 {trialUsed === true ? (
                   <div className="space-y-3">
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-[color:var(--text3)] dark:text-slate-500 leading-relaxed">
                       Your previous free trial has already been used. You can subscribe
                       immediately for {`$${PRICE_USD}`}/month.
                     </p>
@@ -514,22 +516,22 @@ export default function SubscribePage() {
                         for someone who had burnt their trial, rather than a
                         choice anyone is free to make. */}
                     <div className="flex items-center gap-3" aria-hidden="true">
-                      <span className="h-px flex-1 bg-slate-800" />
-                      <span className="text-xs text-slate-600 font-medium">or</span>
-                      <span className="h-px flex-1 bg-slate-800" />
+                      <span className="h-px flex-1 bg-[var(--border)] dark:bg-slate-800" />
+                      <span className="text-xs text-[color:var(--text3)] dark:text-slate-600 font-medium">or</span>
+                      <span className="h-px flex-1 bg-[var(--border)] dark:bg-slate-800" />
                     </div>
 
                     <button
                       onClick={() => startCheckout(false)}
                       disabled={loading}
-                      className="w-full text-center text-sm font-semibold text-slate-200 border border-slate-700 hover:border-slate-500 hover:bg-slate-900/60 rounded-xl px-4 py-3 leading-snug transition-colors disabled:opacity-50"
+                      className="w-full text-center text-sm font-semibold text-[color:var(--text)] dark:text-slate-200 border border-[color:var(--border)] dark:border-slate-700 hover:border-[color:var(--border2)] dark:hover:border-slate-500 hover:bg-[var(--surface2)] dark:hover:bg-slate-900/60 rounded-xl px-4 py-3 leading-snug transition-colors disabled:opacity-50"
                     >
                       {pending === 'paid'
                         ? 'Redirecting to checkout…'
                         : `Skip the trial — subscribe now for $${PRICE_USD}/month`}
                     </button>
 
-                    <p className="text-xs text-slate-500 leading-relaxed text-center">
+                    <p className="text-xs text-[color:var(--text3)] dark:text-slate-500 leading-relaxed text-center">
                       Paying now starts your subscription today instead of in{' '}
                       {TRIAL_DAYS} days. Same access either way — cancel anytime.
                     </p>

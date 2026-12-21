@@ -474,7 +474,7 @@ export default function QuizSession({
     const durationSec = elapsed
 
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[var(--bg)] dark:bg-gray-950 flex items-center justify-center p-4">
         {levelUpBanner}
         <div className="w-full max-w-md space-y-4">
 
@@ -625,7 +625,7 @@ export default function QuizSession({
                       )}
                     >
                       <div className="flex items-start gap-3">
-                        <span className="font-mono text-xs text-gray-400 mt-1 shrink-0">{i + 1}</span>
+                        <span className="font-mono text-xs text-gray-500 dark:text-gray-400 mt-1 shrink-0">{i + 1}</span>
                         <p className="flex-1 text-sm text-gray-900 dark:text-gray-100 leading-relaxed">
                           {qText(question)}
                         </p>
@@ -669,7 +669,7 @@ export default function QuizSession({
                           )
                         })}
                         {!userAns && (
-                          <p className="text-xs text-gray-400 pl-1 italic">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 pl-1 italic">
                             {lang === 'es' ? 'Sin responder' : 'Not answered'}
                           </p>
                         )}
@@ -702,7 +702,7 @@ export default function QuizSession({
 
   // ── QUIZ SCREEN ───────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col">
+    <div className="min-h-screen bg-[var(--bg)] dark:bg-gray-950 flex flex-col">
 
       {/* ── Header ── */}
       <header className="sticky top-0 z-10 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 py-3">
@@ -759,7 +759,7 @@ export default function QuizSession({
         <div className="px-4 pt-3 pb-1 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] text-gray-400">
+              <span className="text-[11px] text-gray-500 dark:text-gray-400">
                 {Object.keys(examAnswers).length} / {questions.length}{' '}
                 {lang === 'es' ? 'respondidas' : 'answered'}
               </span>
@@ -808,7 +808,7 @@ export default function QuizSession({
         <div className="w-full max-w-2xl space-y-4">
 
           {/* Meta row */}
-          <div className="flex items-center justify-between text-xs text-gray-400">
+          <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
             <div className="flex items-center gap-2">
               <span className="font-mono">#{q.legacyId}</span>
               {mode === 'exam' && (
@@ -984,7 +984,7 @@ export default function QuizSession({
 
           {/* Keyboard hint */}
           {!revealed && (
-            <p className="text-center text-xs text-gray-400">
+            <p className="text-center text-xs text-gray-500 dark:text-gray-400">
               {lang === 'es'
                 ? 'Tecla 1–4 o A–D para responder · Enter para siguiente'
                 : 'Press 1–4 or A–D to answer · Enter to advance'}

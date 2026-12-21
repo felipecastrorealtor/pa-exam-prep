@@ -6,7 +6,20 @@
    DESIGN TOKENS — matches original app design
    ══════════════════════════════════════════════ */
 :root {
-  /* Dark theme (default) */
+  /* Sizes — the same in both themes */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --nav-h: 64px;
+  --top-h: 56px;
+}
+
+/* Dark theme (default).
+   The palette hangs off the data-theme attribute rather than :root alone, so a
+   subtree can pin itself to one theme — the landing page stays dark whatever
+   the visitor picked inside the app. */
+:root,
+[data-theme="dark"] {
   --bg: #0f1117;
   --surface: #1a1d27;
   --surface2: #22263a;
@@ -24,45 +37,66 @@
   --text2: #9ba3c0;
   --text3: #5c6380;
   --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --radius-xs: 6px;
-  --nav-h: 64px;
-  --top-h: 56px;
+  --overlay-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --nav-bg: rgba(26, 29, 39, 0.92);
   --glow-primary: 0 4px 16px rgba(79, 142, 247, 0.4);
   --glow-primary-lg: 0 6px 24px rgba(79, 142, 247, 0.5);
   --glow-success: 0 4px 16px rgba(34, 197, 94, 0.35);
   --glow-danger: 0 4px 16px rgba(239, 68, 68, 0.35);
+  --icon-filter: none;
+  --icon-filter-hover: drop-shadow(0 2px 6px rgba(79, 142, 247, 0.35));
+  /* Locked achievement badge */
+  --ach-locked-filter: grayscale(1) brightness(0.35);
+  --ach-locked-from: #1e2030;
+  --ach-locked-to: #151724;
+  --ach-locked-border-from: #2e3350;
+  --ach-locked-border-to: #1e2240;
+  --ach-locked-glyph: #5c6380;
 }
 
-/* Light theme — system preference */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f0f4ff;
-    --surface: #ffffff;
-    --surface2: #f0f4ff;
-    --surface3: #e4eaff;
-    --border: #d0d8f0;
-    --border2: #b0bce8;
-    --text: #1a1d27;
-    --text2: #4a5080;
-    --text3: #8090b0;
-    --card-shadow: 0 4px 24px rgba(60, 80, 160, 0.08);
-  }
-}
+/* Light theme.
+   Set by the script in app/layout.tsx before first paint, from the choice saved
+   on this device (Profile → Appearance). The "System" choice is resolved to
+   light or dark there too, so the attribute is always explicit and Tailwind's
+   `dark:` variants (keyed to the same attribute) never disagree with these
+   tokens.
 
-/* Light theme — explicit toggle */
-:root[data-theme="light"] {
-  --bg: #f0f4ff;
+   The semantic colours are darker than their dark-theme twins on purpose: they
+   are used as text all over the app, and the dark-theme values sit around 2:1
+   to 3:1 on white. These are all 4.5:1 or better on --surface. */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5fb;
   --surface: #ffffff;
-  --surface2: #f0f4ff;
-  --surface3: #e4eaff;
-  --border: #d0d8f0;
-  --border2: #b0bce8;
-  --text: #1a1d27;
-  --text2: #4a5080;
-  --text3: #8090b0;
-  --card-shadow: 0 4px 24px rgba(60, 80, 160, 0.08);
+  --surface2: #eef1f9;
+  --surface3: #e1e6f4;
+  --border: #d6dcee;
+  --border2: #b3bddd;
+  --accent: #2f6fe4;
+  --accent2: #6d4af0;
+  --accent3: #0e7490;
+  --success: #15803d;
+  --danger: #dc2626;
+  --warning: #b45309;
+  --info: #0e7490;
+  --text: #171a2b;
+  --text2: #454c6e;
+  --text3: #666f8f;
+  --card-shadow: 0 2px 14px rgba(40, 60, 130, 0.08);
+  --overlay-shadow: 0 10px 30px rgba(40, 60, 130, 0.18);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --glow-primary: 0 4px 14px rgba(47, 111, 228, 0.25);
+  --glow-primary-lg: 0 6px 20px rgba(47, 111, 228, 0.3);
+  --glow-success: 0 4px 14px rgba(21, 128, 61, 0.22);
+  --glow-danger: 0 4px 14px rgba(220, 38, 38, 0.22);
+  --icon-filter: brightness(0.8) saturate(1.25);
+  --icon-filter-hover: brightness(0.8) saturate(1.25) drop-shadow(0 2px 5px rgba(47, 111, 228, 0.28));
+  --ach-locked-filter: grayscale(1);
+  --ach-locked-from: #eceff8;
+  --ach-locked-to: #dde2f0;
+  --ach-locked-border-from: #c3cbe2;
+  --ach-locked-border-to: #d3d9ea;
+  --ach-locked-glyph: #7f88a6;
 }
 
 /* ══════════════════════════════════════════════
@@ -588,13 +622,17 @@ html, body {
   /* ── Icons ──
      Colour-carrying SVGs replace emoji across the app. `interactive` is used
      wherever the icon sits inside something clickable. */
-  .app-icon svg { display: block; }
+  /* The icon gradients start from a pale tint that is made for a dark
+     surface. --icon-filter is `none` on the dark theme and deepens them on the
+     light one, so they do not wash out on white. (A `muted` icon sets its own
+     inline filter, which wins over both.) */
+  .app-icon svg { display: block; filter: var(--icon-filter); }
   .app-icon-interactive:hover svg,
   button:hover > .app-icon-interactive svg,
   a:hover > .app-icon-interactive svg,
   .card:hover .app-icon-interactive svg {
     transform: translateY(-1px) scale(1.08);
-    filter: drop-shadow(0 2px 6px rgba(79,142,247,0.35));
+    filter: var(--icon-filter-hover);
   }
   .app-icon-interactive:active svg { transform: scale(0.94); }
   @media (prefers-reduced-motion: reduce) {
@@ -672,24 +710,24 @@ html, body {
 .avatar-btn .avatar-edit {
   position: absolute; right: -2px; bottom: -2px;
   width: 22px; height: 22px; border-radius: 50%;
-  background: var(--card, #171a24);
-  border: 1px solid var(--border, #262a3a);
+  background: var(--surface);
+  border: 1px solid var(--border);
   display: flex; align-items: center; justify-content: center;
   transition: transform .18s ease, border-color .18s ease;
 }
-.avatar-btn:hover .avatar-edit { transform: scale(1.12); border-color: var(--accent, #4f8ef7); }
+.avatar-btn:hover .avatar-edit { transform: scale(1.12); border-color: var(--accent); }
 
 .avatar-panel {
   width: 100%;
   margin-top: 14px;
   padding: 14px;
-  border: 1px solid var(--border, #262a3a);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--bg2, #12141c);
+  background: var(--surface2);
 }
 .avatar-panel-title {
   font-size: .78rem; font-weight: 700; letter-spacing: .02em;
-  color: var(--text2, #9aa3bd); margin-bottom: 10px;
+  color: var(--text2); margin-bottom: 10px;
 }
 .avatar-grid {
   display: grid;
@@ -702,7 +740,7 @@ html, body {
   transition: transform .16s ease, border-color .16s ease;
 }
 .avatar-opt:hover { transform: translateY(-2px) scale(1.05); }
-.avatar-opt.is-active { border-color: var(--accent, #4f8ef7); }
+.avatar-opt.is-active { border-color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   .avatar-btn .avatar-edit, .avatar-opt { transition: none; }
