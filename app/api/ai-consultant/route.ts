@@ -9,17 +9,20 @@ const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta'
 // writing, which took 18s in testing — well past Netlify's 10s function limit,
 // so the function was killed and the browser got an HTML error page.
 // flash-lite answers the same questions in ~1.3s.
-const MODELS = (process.env.GEMINI_MODEL ?? 'gemini-3.1-flash-lite,gemini-3.5-flash,gemini-flash-latest')
+const MODELS = (process.env.GEMINI_MODEL ?? 'gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-3.5-flash')
   .split(',').map((m) => m.trim()).filter(Boolean)
 
-// Bail out before the platform kills us, so the client always gets JSON.
-// 8s is the Netlify figure — its free-tier functions are killed at 10s.
-// Vercel allows 300s, so there AI_UPSTREAM_TIMEOUT_MS can be raised and
-// GEMINI_MODEL pointed at the reasoning model that was too slow to use here.
-const UPSTREAM_TIMEOUT_MS = Number(process.env.AI_UPSTREAM_TIMEOUT_MS ?? 8000)
+// One budget for the WHOLE fallback chain, not per model. Netlify kills the
+// function at 10s; before, a slow first model used 8s and the fallback never
+// got a real chance. Each attempt now gets whatever time is left.
+// On Vercel, raise AI_UPSTREAM_TIMEOUT_MS (e.g. 55000).
+const TOTAL_BUDGET_MS = Number(process.env.AI_UPSTREAM_TIMEOUT_MS ?? 9000)
+const MIN_ATTEMPT_MS = 1500
 
-// Ignored by Netlify, honoured by Vercel. Only an upper bound: the request
-// still ends when UPSTREAM_TIMEOUT_MS above fires.
+// Statuses that mean "this model, right now" — another model may still answer.
+// 429 is per-model quota on Gemini, so a different model is worth trying.
+const RETRYABLE = new Set([404, 429, 500, 502, 503, 504])
+
 export const maxDuration = 60
 
 const SYSTEM_PROMPT = `Eres un experto en Real Estate de Pennsylvania y Federal (USA). Tu función es ayudar a estudiantes que se preparan para el examen de licencia de bienes raíces de Pennsylvania (PSI exam).
@@ -80,10 +83,15 @@ export async function POST(req: NextRequest) {
     })
 
     let lastStatus = 0
+    const deadline = Date.now() + TOTAL_BUDGET_MS
 
     for (const model of MODELS) {
+      const remaining = deadline - Date.now()
+      if (remaining < MIN_ATTEMPT_MS) break
+
       const controller = new AbortController()
-      const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS)
+      const timer = setTimeout(() => controller.abort(), remaining)
+      const started = Date.now()
 
       let res: Response
       try {
@@ -93,9 +101,9 @@ export async function POST(req: NextRequest) {
           body: payload,
           signal: controller.signal,
         })
-      } catch (e) {
+      } catch {
         clearTimeout(timer)
-        console.error('[ai-consultant]', model, 'timed out or failed to connect')
+        console.error('[ai-consultant]', model, 'timed out or failed to connect after', Date.now() - started, 'ms')
         lastStatus = 504
         continue
       }
@@ -109,9 +117,11 @@ export async function POST(req: NextRequest) {
           .join('')
           .trim()
 
-        if (text) return NextResponse.json({ text })
+        if (text) {
+          console.log('[ai-consultant] ok', model, Date.now() - started, 'ms')
+          return NextResponse.json({ text })
+        }
 
-        // Ran out of budget before writing anything — try the next model.
         console.warn('[ai-consultant] empty text from', model, 'finish:', candidate?.finishReason)
         lastStatus = 502
         continue
@@ -121,21 +131,21 @@ export async function POST(req: NextRequest) {
       const detail = await res.text().catch(() => '')
       console.error('[ai-consultant]', model, 'failed:', res.status, detail.slice(0, 300))
 
-      // Rate limiting is the caller's problem, not something a retry fixes.
-      if (res.status === 429) {
+      // 400/401/403: bad key, billing, or blocked project. Retrying won't help,
+      // and this needs the owner, not the student.
+      if (!RETRYABLE.has(res.status)) {
         return NextResponse.json(
-          { error: 'Too many requests right now. Wait a moment and try again.' },
-          { status: 429 }
+          { error: 'AI configuration problem.', code: 'config' },
+          { status: 502 }
         )
       }
-      // 404 (model retired) and 503 (overloaded) are worth retrying elsewhere.
-      if (res.status !== 404 && res.status !== 503) break
     }
 
     // Never surface upstream detail — it can echo key material.
+    const code = lastStatus === 429 ? 'rate' : lastStatus === 504 ? 'timeout' : 'busy'
     return NextResponse.json(
-      { error: 'The AI service is busy right now. Please try again in a moment.' },
-      { status: lastStatus === 503 ? 503 : 502 }
+      { error: 'The AI service is busy right now. Please try again in a moment.', code },
+      { status: lastStatus === 429 ? 429 : 503 }
     )
   } catch (err) {
     console.error('[ai-consultant] unexpected error:', err)
