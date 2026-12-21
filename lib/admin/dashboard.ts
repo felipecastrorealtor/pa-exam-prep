@@ -216,7 +216,7 @@ async function loadUsers(supabase: DB, start: Date, prevStart: Date) {
   return {
     total:      rows.length,
     paid:       rows.filter((r) => r.subscription_status === 'active' || r.subscription_status === 'past_due').length,
-    trialing:   rows.filter((r) => r.subscription_status === 'trialing').length,
+    trialing:   rows.filter((r) => r.subscription_status === 'trialing' && stillValid(r)).length,
     freeAccess: rows.filter((r) => r.subscription_status === 'free_access' && stillValid(r)).length,
     canceled:   rows.filter((r) => r.subscription_status === 'canceled').length,
     newInPeriod: delta(
@@ -611,7 +611,7 @@ async function loadRecentUsers(supabase: DB): Promise<RecentUser[]> {
 
     const plan: RecentUser['plan'] =
       status === 'active' || status === 'past_due' ? 'Paid'
-      : status === 'trialing' ? 'Trial'
+      : status === 'trialing' ? (expired ? 'Expired' : 'Trial')
       : status === 'free_access' ? (expired ? 'Expired' : 'Free')
       : status === 'canceled' ? 'Cancelled'
       : 'Expired'

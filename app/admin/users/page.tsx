@@ -40,6 +40,7 @@ const PLAN_FILTERS = [
   { id: 'all',         label: 'All' },
   { id: 'active',      label: 'Paying' },
   { id: 'trialing',    label: 'Trialing' },
+  { id: 'expired',     label: 'Trial expired' },
   { id: 'free_access', label: 'Free access' },
   { id: 'past_due',    label: 'Past due' },
   { id: 'canceled',    label: 'Cancelled' },
@@ -119,6 +120,7 @@ export default async function AdminUsersPage({
     free_access: 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400',
     past_due:    'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
     canceled:    'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400',
+    expired:     'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400',
   }
 
   const totalPages = Math.ceil((count ?? 0) / perPage)
