@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import clsx from 'clsx'
 import ReportErrorButton from '@/components/study/ReportErrorButton'
 import LessonLinks from '@/components/lesson/LessonLinks'
+import ListenButton from '@/components/ui/ListenButton'
+import { stopSpeaking, type SpeechSegment } from '@/lib/speech'
 import { track } from '@/lib/analytics'
 import Ollie, { type OlliePose, type OllieGlow } from '@/components/ui/Ollie'
 import { currentLevel, levelIndex } from '@/lib/levels'
@@ -161,6 +163,47 @@ export default function QuizSession({
   }
   function expText(q: SerializedQuestion) {
     return lang === 'es' && q.explanationEs ? q.explanationEs : q.explanationEn
+  }
+
+  // ── Read-aloud ─────────────────────────────────────────────────────────────
+  // Each piece carries the language its text is actually in: a question with
+  // no Spanish translation is shown in English, and must be read in English.
+  function questionSpeech(q: SerializedQuestion): SpeechSegment[] {
+    const esMap = { A: q.optionAEs, B: q.optionBEs, C: q.optionCEs, D: q.optionDEs }
+    return [
+      { text: qText(q), lang: lang === 'es' && q.questionEs ? 'es' : 'en' },
+      // One piece per option, so the voice pauses between them.
+      ...LETTERS.map((l): SpeechSegment => ({
+        text: `${l}. ${optText(q, l)}`,
+        lang: lang === 'es' && esMap[l] ? 'es' : 'en',
+      })),
+    ]
+  }
+  function answerSpeech(q: SerializedQuestion): SpeechSegment[] {
+    const esMap = { A: q.optionAEs, B: q.optionBEs, C: q.optionCEs, D: q.optionDEs }
+    const optionLang = lang === 'es' && esMap[q.correct] ? 'es' : 'en'
+    const out: SpeechSegment[] = [
+      {
+        text: lang === 'es' ? `La respuesta correcta es la ${q.correct}.` : `The correct answer is ${q.correct}.`,
+        lang,
+      },
+      { text: optText(q, q.correct), lang: optionLang },
+    ]
+    const explanation = expText(q)
+    if (explanation) {
+      out.push({ text: explanation, lang: lang === 'es' && q.explanationEs ? 'es' : 'en' })
+    }
+    return out
+  }
+  function trackAudio(q: SerializedQuestion, part: 'question' | 'answer') {
+    track('question_audio_played', {
+      question_id: q.id,
+      unit_id: unitId ?? null,
+      part,
+      session_mode: mode,
+      language: lang,
+      source: 'device',
+    })
   }
 
   // One start event per session — the ref is what keeps React Strict Mode's
@@ -331,6 +374,9 @@ export default function QuizSession({
   const handleAnswer = useCallback(async (letter: AnswerLetter) => {
     if (revealed || submitting) return
 
+    // Answering ends the read-aloud of the question: nobody wants the options
+    // still being read out over the feedback.
+    stopSpeaking()
     setSelected(letter)
 
     if (mode === 'exam') {
@@ -828,6 +874,16 @@ export default function QuizSession({
             <p className="text-gray-900 dark:text-white text-base leading-relaxed">
               {qText(q)}
             </p>
+            {/* Reads the question and its four options. Not in the mock exam:
+                the real one is read on a screen, in silence. */}
+            {mode !== 'exam' && (
+              <ListenButton
+                segments={questionSpeech(q)}
+                lang={lang}
+                onPlay={() => trackAudio(q, 'question')}
+                className="mt-3"
+              />
+            )}
           </div>
 
           {/* Options */}
@@ -929,6 +985,14 @@ export default function QuizSession({
                   {expText(q)}
                 </p>
               )}
+              {/* Reads the correct answer and the explanation */}
+              <div>
+                <ListenButton
+                  segments={answerSpeech(q)}
+                  lang={lang}
+                  onPlay={() => trackAudio(q, 'answer')}
+                />
+              </div>
               {selected !== q.correct && <LessonLinks questionId={q.id} lang={lang} />}
               <ReportErrorButton
                 questionId={q.id}
