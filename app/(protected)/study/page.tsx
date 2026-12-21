@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import type { Metadata } from 'next'
 import StudyLauncher, { type UnitRow } from '@/components/study/StudyLauncher'
+import { availableAudioQuizUnits } from '@/lib/audio-quiz/storage'
 import { fetchAll } from '@/lib/supabase/fetchAll'
 
 export const metadata: Metadata = { title: 'Study — PA Real Estate Prep' }
@@ -73,11 +74,15 @@ export default async function StudyPage() {
     seenEssential:  statsByUnit[u.id]?.seenEss ?? 0,
   }))
 
+  // Only units whose recordings are actually in the bucket get the banner.
+  const audioQuizUnits = await availableAudioQuizUnits().catch(() => [])
+
   return (
     <StudyLauncher
       units={rows}
       lang={lang}
       studyMode={((progress as any)?.study_mode as 'complete' | 'focus') ?? 'complete'}
+      audioQuizUnits={audioQuizUnits}
     />
   )
 }

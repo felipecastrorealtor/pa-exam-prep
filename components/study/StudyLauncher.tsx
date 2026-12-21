@@ -31,6 +31,8 @@ interface Props {
   units: UnitRow[]
   lang: 'en' | 'es'
   studyMode: 'complete' | 'focus'
+  /** Units whose audio quiz is uploaded and ready (see lib/audio-quiz). */
+  audioQuizUnits?: number[]
 }
 
 const T = {
@@ -92,7 +94,7 @@ const T = {
   unitMany: { en: '{n} units are', es: '{n} unidades están' },
 }
 
-export default function StudyLauncher({ units, lang, studyMode }: Props) {
+export default function StudyLauncher({ units, lang, studyMode, audioQuizUnits = [] }: Props) {
   const router = useRouter()
   const isEs = lang === 'es'
   const t = (k: keyof typeof T) => T[k][lang]
@@ -353,6 +355,49 @@ export default function StudyLauncher({ units, lang, studyMode }: Props) {
           </div>
         )
       })()}
+
+      {/* ── Audio quiz (pilot): recorded questions, hands-free ── */}
+      {audioQuizUnits.length > 0 && (
+        <div
+          className="card"
+          style={{
+            padding: '12px 14px', marginBottom: 12,
+            border: '1px solid rgba(79,142,247,0.45)',
+            background: 'linear-gradient(135deg, rgba(79,142,247,0.10), rgba(124,92,252,0.08))',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ fontSize: '1.6rem', lineHeight: 1 }} aria-hidden>🚗</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text)' }}>
+                  {lang === 'es' ? 'Nuevo: quiz en audio' : 'New: audio quiz'}
+                </span>
+                <BetaBadge lang={lang} />
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text3)', marginTop: 3, lineHeight: 1.4 }}>
+                {lang === 'es'
+                  ? 'Rosa pregunta, tú piensas, Leo responde. Sin tocar la pantalla.'
+                  : 'Rosa asks, you think, Leo answers. No need to touch the screen.'}
+              </div>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
+            {audioQuizUnits.map((id) => (
+              <a
+                key={`audio-quiz-${id}`}
+                href={`/study/${id}/audio-quiz`}
+                style={{
+                  fontSize: '0.78rem', fontWeight: 700, padding: '6px 12px', borderRadius: 999,
+                  border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
+                }}
+              >
+                {lang === 'es' ? `Unidad ${id}` : `Unit ${id}`} ›
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ── Unit grid ── */}
       <div className="section-header" style={{ marginBottom: 8, marginTop: 4 }}>
