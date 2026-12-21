@@ -8,7 +8,7 @@ Para cada pergunta sai UM mp3:
 Uso (no Terminal do Mac, na pasta onde estao este arquivo e o u12_foco.json):
 
   python3 gerar_audio_quiz.py u12_foco.json --dry-run       # so mostra o plano e o custo, nao gasta nada
-  export ELEVENLABS_API_KEY="sua_chave"
+  export ELEVENLABS_API_KEY="sua_chave"                     # ou um arquivo clave.txt ao lado deste script
   python3 gerar_audio_quiz.py u12_foco.json --max 2         # teste barato: so as 2 primeiras perguntas
   python3 gerar_audio_quiz.py u12_foco.json                 # tudo, ingles e espanhol
   python3 gerar_audio_quiz.py u12_foco.json --subir "/caminho/pa-exam-prep/.env.local"   # envia ao Supabase
@@ -50,6 +50,7 @@ VOZES = {
 PAUSA_PENSAR = 5   # segundos de silencio entre a pergunta e a resposta
 PAUSA_FINAL = 1    # respiro antes da pergunta seguinte
 LETRAS = ["A", "B", "C", "D"]
+PEDIDOS = {"feitos": 0}   # pedidos pagos feitos nesta rodada
 BUCKET = "lesson-content"
 
 # 1 segundo de silencio em mp3 (44,1 kHz, 128 kbps), para colar sem ffmpeg.
@@ -200,7 +201,12 @@ def gerar_idioma(args, dados, lang, chave):
                 json.dump({"duracao": dur, "texto": texto}, open(meta, "w"), ensure_ascii=False)
             else:
                 if not chave:
-                    sys.exit('Defina a chave antes: export ELEVENLABS_API_KEY="sua_chave"')
+                    sys.exit('Falta a chave: export ELEVENLABS_API_KEY="sua_chave", ou um arquivo clave.txt ao lado deste script.')
+                if args.max_pedidos and PEDIDOS["feitos"] >= args.max_pedidos:
+                    print(f"\nPAUSA: {PEDIDOS['feitos']} pedidos feitos nesta rodada (--max-pedidos). "
+                          "Rode de novo para continuar; nada e cobrado duas vezes.")
+                    sys.exit(3)
+                PEDIDOS["feitos"] += 1
                 print(f"   pergunta {q['legacy_id']:>3} ({n}/{len(plano)}): gerando {papel.title()}...")
                 resp = chamar_api(chave, VOZES[lang][papel], texto, args.modelo)
                 audio = base64.b64decode(resp["audio_base64"])
@@ -270,6 +276,7 @@ def main():
     p.add_argument("--modelo", default="eleven_v4", help="eleven_v4 (padrao, o mesmo das licoes) ou eleven_v3")
     p.add_argument("--saida", default="saida_quiz")
     p.add_argument("--max", type=int, default=0, help="so as N primeiras perguntas (para testar gastando pouco)")
+    p.add_argument("--max-pedidos", type=int, default=0, help="para depois de N pedidos novos; rode de novo para continuar")
     p.add_argument("--dry-run", action="store_true", help="so mostra o plano e o custo")
     p.add_argument("--simular", action="store_true", help="tons no lugar das vozes, sem gastar creditos (precisa de ffmpeg)")
     p.add_argument("--subir", metavar=".env.local", help="depois de gerar, envia ao Supabase usando as chaves deste arquivo")
@@ -279,6 +286,12 @@ def main():
         dados = json.load(f)
     langs = ["en", "es"] if args.lang == "ambos" else [args.lang]
     chave = os.environ.get("ELEVENLABS_API_KEY", "")
+    # Mesma convencao do gerador das licoes: a chave tambem pode ficar num
+    # arquivo clave.txt ao lado do script.
+    arquivo_chave = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clave.txt")
+    if not chave and os.path.exists(arquivo_chave):
+        with open(arquivo_chave, encoding="utf-8") as f:
+            chave = f.read().strip()
     if args.simular and not shutil.which("ffmpeg"):
         sys.exit("--simular precisa do ffmpeg.")
 
