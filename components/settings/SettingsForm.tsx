@@ -100,10 +100,10 @@ export default function SettingsForm({
 
         {/* Study mode — the first thing a student should decide */}
         <div style={{ marginBottom: 20 }}>
-          <p className="text-sm font-medium text-slate-300 mb-1">
+          <p className="text-sm font-medium text-[color:var(--text2)] dark:text-slate-300 mb-1">
             {isEs ? 'Modo de estudio' : 'Study mode'}
           </p>
-          <p className="text-xs text-slate-500 mb-2.5 leading-relaxed">
+          <p className="text-xs text-[color:var(--text3)] dark:text-slate-500 mb-2.5 leading-relaxed">
             {isEs
               ? 'El modo Enfoque usa solo las preguntas que los profesores marcaron como esenciales — cubren cerca del 95% de lo más recurrente en el examen.'
               : 'Focus mode uses only the questions teachers marked as essential — they cover about 95% of what recurs on the exam.'}
@@ -123,13 +123,13 @@ export default function SettingsForm({
                   'rounded-xl border px-3 py-2.5 text-left transition-colors ' +
                   (studyMode === o.v
                     ? 'border-blue-500 bg-blue-500/10'
-                    : 'border-slate-700 hover:border-slate-500')
+                    : 'border-[color:var(--border)] dark:border-slate-700 hover:border-[color:var(--border2)] dark:hover:border-slate-500')
                 }
               >
-                <span className="block text-sm font-semibold text-slate-100">
+                <span className="block text-sm font-semibold text-[color:var(--text)] dark:text-slate-100">
                   {o.v === 'focus' ? '★ ' : ''}{isEs ? o.es : o.en}
                 </span>
-                <span className="block text-xs text-slate-500 mt-0.5">
+                <span className="block text-xs text-[color:var(--text3)] dark:text-slate-500 mt-0.5">
                   {isEs ? o.subEs : o.subEn}
                 </span>
               </button>

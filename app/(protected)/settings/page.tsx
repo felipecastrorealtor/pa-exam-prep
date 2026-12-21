@@ -6,6 +6,7 @@ import SettingsForm from '@/components/settings/SettingsForm'
 import ResetProgress from '@/components/settings/ResetProgress'
 import AvatarPicker from '@/components/ui/AvatarPicker'
 import Icon from '@/components/ui/Icon'
+import ThemeSetting from '@/components/theme/ThemeSetting'
 
 export const metadata: Metadata = { title: 'Profile — Real Estate PA Exam' }
 
@@ -157,6 +158,11 @@ export default async function SettingsPage() {
         subscriptionStatus={subStatus}
         subscriptionExpires={subExpires}
       />
+
+      {/* ── Appearance (light / dark) — saved on the device, applies on tap ── */}
+      <div style={{ marginTop: 12 }}>
+        <ThemeSetting lang={isEs ? 'es' : 'en'} />
+      </div>
 
       {/* ── Subscription management ── */}
       <div className="card">

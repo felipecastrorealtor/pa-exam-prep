@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import ThemeSync from '@/components/theme/ThemeSync'
+import { themeInitScript } from '@/lib/theme'
 
 export const metadata: Metadata = {
   title: {
@@ -24,8 +26,15 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
+    // data-theme="dark" is only the server's default. The script below swaps
+    // in the theme saved on this device before the first paint — which is why
+    // <html> carries suppressHydrationWarning.
     <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="antialiased" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100dvh' }}>
+        <ThemeSync />
         {children}
       </body>
     </html>

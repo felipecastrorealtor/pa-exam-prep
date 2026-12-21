@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import ThemeQuickToggle from '@/components/theme/ThemeQuickToggle'
 
 export default function AuthLayout({
   children,
@@ -12,6 +13,9 @@ export default function AuthLayout({
         position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none',
         background: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79,142,247,0.12) 0%, transparent 70%)',
       }} />
+
+      {/* Light / dark switch — the only place to reach it before signing in */}
+      <ThemeQuickToggle style={{ position: 'fixed', top: 14, right: 14, zIndex: 2 }} />
 
       <div style={{ width: '100%', maxWidth: 440, position: 'relative', zIndex: 1 }}>
         {/* Logo / App identity */}
