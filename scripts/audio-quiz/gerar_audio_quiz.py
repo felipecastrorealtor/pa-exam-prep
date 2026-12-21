@@ -291,7 +291,9 @@ def main():
     arquivo_chave = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clave.txt")
     if not chave and os.path.exists(arquivo_chave):
         with open(arquivo_chave, encoding="utf-8") as f:
-            chave = f.read().strip()
+            linhas = [linha.strip() for linha in f.read().splitlines() if linha.strip()]
+        # Tolera um arquivo com mais coisas coladas: fica com a linha que e a chave.
+        chave = next((linha for linha in linhas if linha.startswith("sk_")), linhas[-1] if linhas else "")
     if args.simular and not shutil.which("ffmpeg"):
         sys.exit("--simular precisa do ffmpeg.")
 
