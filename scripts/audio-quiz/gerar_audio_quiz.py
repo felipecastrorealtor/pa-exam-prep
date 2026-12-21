@@ -71,7 +71,7 @@ def impressao_digital(q, lang):
 def fim(texto):
     """Garante um ponto final, sem duplicar o que ja existe."""
     texto = " ".join(texto.split())
-    return texto if texto[-1:] in ".?!" else texto + "."
+    return texto if texto[-1:] in ".?!:" else texto + "."
 
 
 def falas(q, lang):
