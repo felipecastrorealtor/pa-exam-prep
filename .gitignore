@@ -3,3 +3,7 @@ node_modules/
 .env.local
 *.node
 *.tsbuildinfo
+
+# Audio quiz: question exports and generated audio stay out of the repo
+scripts/audio-quiz/*.json
+saida_quiz/

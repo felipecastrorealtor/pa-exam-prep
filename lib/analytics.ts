@@ -44,7 +44,10 @@ export interface EventMap {
   question_reported:       { question_id: string | null; report_reason: string }
   /* Read-aloud on a question. `source` separates the device's own voice from
      recorded audio, so the two can be compared once recorded audio exists. */
-  question_audio_played:   { question_id: string; unit_id: number | null; part: 'question' | 'answer'; session_mode: SessionMode; language: Lang; source: 'device' | 'recorded' }
+  question_audio_played:   { question_id: string; unit_id: number | null; part: 'question' | 'answer'; session_mode: SessionMode | 'audio_quiz'; language: Lang; source: 'device' | 'recorded' }
+  /* Audio quiz (pilot): recorded questions played hands-free. */
+  audio_quiz_started:      { unit_id: number; language: Lang; questions: number }
+  audio_quiz_completed:    { unit_id: number; language: Lang; questions_heard: number }
 
   /* Lessons (beta): read + listen. */
   lesson_opened:           { unit_id: number; tab: 'read' | 'listen'; language: Lang }
