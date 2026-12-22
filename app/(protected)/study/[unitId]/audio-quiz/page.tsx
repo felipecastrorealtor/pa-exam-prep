@@ -1,7 +1,6 @@
 import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
-import { AUDIO_QUIZ_UNITS } from '@/lib/audio-quiz'
 import { loadAudioQuiz } from '@/lib/audio-quiz/storage'
 import AudioQuizPlayer from '@/components/audio-quiz/AudioQuizPlayer'
 
@@ -18,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AudioQuizPage({ params, searchParams }: Props) {
   const unitId = parseInt(params.unitId, 10)
-  if (isNaN(unitId) || !AUDIO_QUIZ_UNITS.includes(unitId)) notFound()
+  if (isNaN(unitId)) notFound()
 
   // The protected layout already checked the session and the subscription;
   // this is the same guard every study page keeps.
@@ -37,6 +36,8 @@ export default async function AudioQuizPage({ params, searchParams }: Props) {
   const lang = searchParams.lang === 'en' || searchParams.lang === 'es' ? searchParams.lang : preferred
 
   const [en, es] = await Promise.all([loadAudioQuiz(unitId, 'en'), loadAudioQuiz(unitId, 'es')])
+  // No recordings for this unit (the manifest in the bucket is what decides).
+  if (!en && !es) notFound()
 
   return (
     <AudioQuizPlayer

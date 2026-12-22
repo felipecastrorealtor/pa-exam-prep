@@ -2,7 +2,8 @@
  * Audio quiz: a unit's questions as recorded audio (Rosa asks, Leo answers),
  * made to be listened to hands-free.
  *
- * Pilot: Unit 12, the 20 Focus questions, English and Spanish.
+ * Each unit's quiz is its Focus questions, in English and Spanish. Unit 12 was
+ * the pilot.
  *
  * The recordings live in the private `lesson-content` bucket, next to the
  * lessons:
@@ -19,9 +20,13 @@
  * ever disagreeing with the question on screen.
  */
 
-/** Units that may have an audio quiz. Whether one is actually there is decided
- *  by the manifest in the bucket, so adding a unit here before its audio is
- *  uploaded shows nothing. */
+/** At the root of the bucket: `{ "units": [1, 2, 12] }` — the units whose
+ *  audio quiz is fully uploaded. The generator adds a unit to it as the last
+ *  step of an upload, so a new unit shows up in the app with no code change. */
+export const AUDIO_QUIZ_INDEX = 'quiz-index.json'
+
+/** Units that had an audio quiz before the index file existed. Only used when
+ *  the index cannot be read. */
 export const AUDIO_QUIZ_UNITS: number[] = [12]
 
 export interface AudioQuizManifestItem {
