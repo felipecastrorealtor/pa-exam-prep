@@ -2,6 +2,7 @@ import { createHash } from 'crypto'
 import { createAdminClient } from '@/lib/supabase/server'
 import { LESSON_BUCKET } from '@/lib/lessons'
 import {
+  AUDIO_QUIZ_INDEX,
   AUDIO_QUIZ_UNITS,
   type AudioQuizItem,
   type AudioQuizManifest,
@@ -40,8 +41,21 @@ async function readManifest(unitId: number, lang: 'en' | 'es'): Promise<AudioQui
   }
 }
 
-/** Units whose audio quiz has been uploaded, for the Study screen. */
+/** Units whose audio quiz has been uploaded, for the Study screen. One small
+ *  download per page view, however many units there are. */
 export async function availableAudioQuizUnits(): Promise<number[]> {
+  const admin = await createAdminClient()
+  const { data } = await admin.storage.from(LESSON_BUCKET).download(AUDIO_QUIZ_INDEX)
+  if (data) {
+    try {
+      const units = (JSON.parse(await data.text()) as { units?: unknown }).units
+      if (Array.isArray(units)) {
+        return units.filter((n): n is number => Number.isInteger(n)).sort((a, b) => a - b)
+      }
+    } catch {
+      // Unreadable index: fall through to the units known before it existed.
+    }
+  }
   const found = await Promise.all(
     AUDIO_QUIZ_UNITS.map(async (id) =>
       (await readManifest(id, 'en')) || (await readManifest(id, 'es')) ? id : null,
@@ -62,7 +76,6 @@ export async function availableAudioQuizUnits(): Promise<number[]> {
  * this (the protected layout does both).
  */
 export async function loadAudioQuiz(unitId: number, lang: 'en' | 'es'): Promise<AudioQuizTrack | null> {
-  if (!AUDIO_QUIZ_UNITS.includes(unitId)) return null
   const manifest = await readManifest(unitId, lang)
   if (!manifest) return null
 
