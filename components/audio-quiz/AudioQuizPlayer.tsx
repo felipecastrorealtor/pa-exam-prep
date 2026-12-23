@@ -179,7 +179,7 @@ export default function AudioQuizPlayer({ unitId, titleEn, titleEs, initialLang,
       />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-        <Link href="/study" aria-label={isEs ? 'Volver' : 'Back'} style={{ color: 'var(--text2)', fontSize: '1.3rem', lineHeight: 1 }}>‹</Link>
+        <Link href="/study/audio?tab=quiz" aria-label={isEs ? 'Volver' : 'Back'} style={{ color: 'var(--text2)', fontSize: '1.3rem', lineHeight: 1 }}>‹</Link>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
             <span style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text)' }}>{isEs ? 'Quiz en audio' : 'Audio quiz'}</span>
