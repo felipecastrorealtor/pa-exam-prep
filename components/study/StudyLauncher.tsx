@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import Ollie, { OllieCard } from '@/components/ui/Ollie'
 import { useRouter } from 'next/navigation'
-import BetaBadge from '@/components/ui/BetaBadge'
 import { LESSONS } from '@/lib/lessons'
 
 export interface UnitRow {
@@ -306,98 +305,48 @@ export default function StudyLauncher({ units, lang, studyMode, audioQuizUnits =
         )}
       </div>
 
-      {/* ── Lessons (beta): read + listen ── */}
+      {/* ── Audio: lessons and audio quiz ──
+          One button each. The full list of units, with their titles, lives on
+          /study/audio so this screen stays short. */}
       {(() => {
-        const lessonUnits = Object.keys(LESSONS)
-          .map(Number)
-          .filter((id) => units.some((u) => u.id === id))
-          .sort((a, b) => a - b)
-        if (lessonUnits.length === 0) return null
+        const lessonCount = Object.keys(LESSONS).map(Number).filter((id) => units.some((u) => u.id === id)).length
+        const entries = [
+          {
+            key: 'lessons', show: lessonCount > 0, icon: '🎧', tint: '245,158,11',
+            title: lang === 'es' ? 'Lecciones con audio' : 'Lessons with audio',
+            sub: lang === 'es' ? `${lessonCount} unidades · leer o escuchar` : `${lessonCount} units · read or listen`,
+          },
+          {
+            key: 'quiz', show: audioQuizUnits.length > 0, icon: '🚗', tint: '79,142,247',
+            title: lang === 'es' ? 'Quiz en audio' : 'Audio quiz',
+            sub: lang === 'es' ? `${audioQuizUnits.length} unidades · manos libres` : `${audioQuizUnits.length} units · hands-free`,
+          },
+        ].filter((e) => e.show)
+        if (entries.length === 0) return null
         return (
-          <div
-            className="card"
-            style={{
-              padding: '12px 14px', marginBottom: 12,
-              border: '1px solid rgba(245,158,11,0.45)',
-              background: 'linear-gradient(135deg, rgba(245,158,11,0.10), rgba(124,92,252,0.08))',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div style={{ fontSize: '1.6rem', lineHeight: 1 }} aria-hidden>🎧</div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text)' }}>
-                    {lang === 'es' ? 'Nuevo: lecciones con audio' : 'New: lessons with audio'}
-                  </span>
-                  <BetaBadge lang={lang} />
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text3)', marginTop: 3, lineHeight: 1.4 }}>
-                  {lang === 'es'
-                    ? 'Lee el capítulo o escúchalo con Rosa y Leo, en inglés o en español.'
-                    : 'Read the chapter or listen to Rosa and Leo, in English or Spanish.'}
-                </div>
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
-              {lessonUnits.map((id) => (
-                <a
-                  key={`lesson-${id}`}
-                  href={`/study/${id}/lesson`}
-                  style={{
-                    fontSize: '0.78rem', fontWeight: 700, padding: '6px 12px', borderRadius: 999,
-                    border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
-                  }}
-                >
-                  {lang === 'es' ? `Unidad ${id}` : `Unit ${id}`} ›
-                </a>
-              ))}
-            </div>
-          </div>
-        )
-      })()}
-
-      {/* ── Audio quiz (pilot): recorded questions, hands-free ── */}
-      {audioQuizUnits.length > 0 && (
-        <div
-          className="card"
-          style={{
-            padding: '12px 14px', marginBottom: 12,
-            border: '1px solid rgba(79,142,247,0.45)',
-            background: 'linear-gradient(135deg, rgba(79,142,247,0.10), rgba(124,92,252,0.08))',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ fontSize: '1.6rem', lineHeight: 1 }} aria-hidden>🚗</div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                <span style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text)' }}>
-                  {lang === 'es' ? 'Nuevo: quiz en audio' : 'New: audio quiz'}
-                </span>
-                <BetaBadge lang={lang} />
-              </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text3)', marginTop: 3, lineHeight: 1.4 }}>
-                {lang === 'es'
-                  ? 'Rosa pregunta, tú piensas, Leo responde. Sin tocar la pantalla.'
-                  : 'Rosa asks, you think, Leo answers. No need to touch the screen.'}
-              </div>
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
-            {audioQuizUnits.map((id) => (
+          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${entries.length}, minmax(0, 1fr))`, gap: 8, marginBottom: 12 }}>
+            {entries.map((e) => (
               <a
-                key={`audio-quiz-${id}`}
-                href={`/study/${id}/audio-quiz`}
+                key={e.key}
+                href={`/study/audio?tab=${e.key}`}
+                className="card"
                 style={{
-                  fontSize: '0.78rem', fontWeight: 700, padding: '6px 12px', borderRadius: 999,
-                  border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)',
+                  display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', marginBottom: 0,
+                  border: `1px solid rgba(${e.tint},0.45)`,
+                  background: `linear-gradient(135deg, rgba(${e.tint},0.10), rgba(124,92,252,0.08))`,
                 }}
               >
-                {lang === 'es' ? `Unidad ${id}` : `Unit ${id}`} ›
+                <span style={{ fontSize: '1.35rem', lineHeight: 1 }} aria-hidden>{e.icon}</span>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: 'block', fontWeight: 800, fontSize: '0.82rem', color: 'var(--text)', lineHeight: 1.25 }}>{e.title}</span>
+                  <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--text3)', marginTop: 2, lineHeight: 1.3 }}>{e.sub}</span>
+                </span>
+                <span style={{ color: 'var(--text3)', fontSize: '1rem' }} aria-hidden>›</span>
               </a>
             ))}
           </div>
-        </div>
-      )}
+        )
+      })()}
 
       {/* ── Unit grid ── */}
       <div className="section-header" style={{ marginBottom: 8, marginTop: 4 }}>
